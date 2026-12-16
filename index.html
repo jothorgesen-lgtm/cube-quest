@@ -668,10 +668,10 @@ function arrow(mv,n){const q0=pm(mv),b=q0.b,e=1.05;const c=b=='x'?0:'RLUD'.inclu
  if(mv.includes("'"))q=[...q].reverse();
  const s=q.map(P),d='M'+s.map(v=>v.map(x=>x.toFixed(3)).join(' ')).join('L');
  const[a1,a2]=[s[s.length-2],s[s.length-1]];let dx=a2[0]-a1[0],dy=a2[1]-a1[1];const L=Math.hypot(dx,dy);dx/=L;dy/=L;
- const tip=[a2[0]+dx*.34,a2[1]+dy*.34],l=[a2[0]-dy*.27,a2[1]+dx*.27],r=[a2[0]+dy*.27,a2[1]-dx*.27];
+ const tip=[a2[0]+dx*.2,a2[1]+dy*.2],l=[a2[0]-dy*.17,a2[1]+dx*.17],r=[a2[0]+dy*.17,a2[1]-dx*.17];
  const head=[tip,l,r].map(v=>v.map(x=>x.toFixed(3)).join(',')).join(' ');
- let t='';if(q0.k==2)t=`<text x="${(tip[0]+.15).toFixed(2)}" y="${(tip[1]-.2).toFixed(2)}" font-size=".62" font-weight="800" font-family="Nunito,sans-serif" fill="#111" stroke="#fff" stroke-width=".12" paint-order="stroke">2×</text>`;
- return `<g stroke-linecap="round" stroke-linejoin="round"><path d="${d}" fill="none" stroke="#fff" stroke-width=".34"/><polygon points="${head}" fill="#fff" stroke="#fff" stroke-width=".18"/><path d="${d}" fill="none" stroke="#151922" stroke-width=".19"/><polygon points="${head}" fill="#151922" stroke="#151922" stroke-width=".03"/></g>${t}`}
+ let t='';if(q0.k==2)t=`<text x="${(tip[0]+.15).toFixed(2)}" y="${(tip[1]-.15).toFixed(2)}" font-size=".55" font-weight="800" font-family="Nunito,sans-serif" fill="#111" stroke="#fff" stroke-width=".12" paint-order="stroke">2×</text>`;
+ return `<g stroke-linecap="round" stroke-linejoin="round"><path d="${d}" fill="none" stroke="#151922" stroke-width=".2"/><polygon points="${head}" fill="#151922" stroke="#151922" stroke-width=".14"/><path d="${d}" fill="none" stroke="#fff" stroke-width=".11"/><polygon points="${head}" fill="#fff"/></g>${t}`}
 function markSvg(k,x,y){if(!k)return '';const ok=k=='ok';return `<g transform="translate(${x} ${y})"><circle r=".42" fill="${ok?'#00a650':'#d7192f'}" stroke="#fff" stroke-width=".08"/>${ok?'<path d="M-.2 0 L-.05 .15 L.22 -.15" fill="none" stroke="#fff" stroke-width=".11" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M-.16 -.16 L.16 .16 M.16 -.16 L-.16 .16" stroke="#fff" stroke-width=".11" stroke-linecap="round"/>'}</g>`}
 function iso(st,n,o={}){
  const body=[[[0,1,0],[[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]]],[[0,0,1],[[-1,1,1],[1,1,1],[1,-1,1],[-1,-1,1]]],[[1,0,0],[[1,1,1],[1,1,-1],[1,-1,-1],[1,-1,1]]]];
