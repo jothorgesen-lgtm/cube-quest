@@ -848,7 +848,7 @@ for(const n of [4,5,6,7])document.getElementById('cube-'+n).innerHTML=bigPage(n)
  document.getElementById('bigMoves').innerHTML=BM.map(([mv,n,t])=>`<div class="mv">${iso(solved(n),n,{arrow:mv,dim:mv,label:'Move '+mv})}<b>${mv}</b><span>${t}</span></div>`).join('')}
 for(const n of [4,5,6,7]){const P='b'+n;
  DIA[P+'pc']={n,mask:'ctr',mark:'ok'};DIA[P+'pe']={n,mask:'ctrE',mark:'ok'};DIA['solved'+n]=DIA['solved'+n]||{n,mark:'ok'};
- DIA[P+'lift']={n,mask:'cYG',arrow:'2R',dim:'2R'};
+ DIA[P+'lift']={n,mask:'cYG',arrow:'Rw',dim:'Rw'};
  {const m=n-1,gy=n%2?0:(n==4?1:1),k=n>5?3:2,J=BJ(k,0),set=k==3?inv(BJ(2,0))+' '+inv(J):inv(J),home=[-m,-m+2*(k-1),m];
   MASK[P+'g']=(h,c,nn)=>pt(h,nn)==1||(pt(h,nn)==2&&h[0]==-m&&h[2]==m&&h[1]==gy);
   const st=build(n,'all',set),pp=st.find(t=>t.h.join()==home.join()).p;
@@ -1028,12 +1028,12 @@ Object.assign(SETS,{rfb:['rf1'],rdr:['rd1','rd2'],rsb:RU.map((x,i)=>'rr'+i),rsbk
  zeo:['ze1','ze2'],zline:['zl1','zl2'],zedge:['zd1','zd2'],zr:RU.map((x,i)=>'zr'+i),zl:RU.map((x,i)=>'zf'+i)});
 /* Big cube cards */
 for(const n of [4,5,6,7]){const P='b'+n,m=n-1,ss=bigSets(n),yo=h=>-m+2*(h-1),inn=n>5;
- for(let k=2;k<=Math.floor(n/2);k++)CASES[P+'cl'+k]={n,mask:'cYG',alg:`${k}R U2 ${k}R'`,name:'Bar Lift'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Yellow bar in the front, in the ${k}R column. Turn the top so the gap is in the matching column on the <b>left</b>.`};
+ for(let k=2;k<=Math.floor(n/2);k++)CASES[P+'cl'+k]={n,mask:'cYG',alg:k==2?"Rw U2 Rw'":`${k}R U2 ${k}R'`,name:'Bar Lift'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Yellow bar in the front, in the ${k==2?'Rw':k+'R'} column. Turn the top so the gap is in the matching column on the <b>left</b>.`};
  CASES[P+'cm']={n,mask:'cYG',alg:"M' U M",name:'Middle Lift',sub:"Yellow bar in the front's middle column. It lands in the top's middle row, going left to right."};
- for(const k of CEK[n])CASES[P+'ce'+k]={n,mask:'cYG',alg:`2R U' ${k}R U | 2R' U' ${k}R' U`,name:'Center Edge Swap'+(CEK[n].length>1?` (${k}R)`:''),sub:`Swaps just 2 pieces: the one in the top row of the front center, in the ${k}R column, and the one in the right column of the top center. Everything else stays.`};
- CASES[P+'cc']=n==4?{n,mask:'cYG',alg:"2L' U' 2L | U2 | 2L' U 2L",name:'Center Corner Swap',sub:'Last 2 centers: one on top, one in front. Wrong piece at the <b>back-left</b> of the top, the other at the <b>bottom-left</b> of the front. Swaps just those 2.'}
-  :{n,mask:'cYG',alg:"2R U' 2L' U | 2R' U' 2L U",name:'Center Corner Swap',sub:'For the corners of the center. Wrong piece at the <b>top-left</b> corner of the front center, the other at the <b>back-right</b> corner of the top center. Swaps just those 2.'};
- CASES[P+'cb']={n,mask:'cYG',ghost:2,alg:'2R2 U2 2R2',name:'Bottom Lift',sub:'Yellow bar on the bottom, in the 2R column. Only when the bottom center is not finished.'};
+ for(const k of CEK[n])CASES[P+'ce'+k]={n,mask:'cYG',alg:`Rw U' ${k}R U | Rw' U' ${k}R' U`,name:'Center Edge Swap'+(CEK[n].length>1?` (${k}R)`:''),sub:`Swaps just 2 pieces: the one in the top row of the front center, in the ${k}R column, and the one in the right column of the top center. Everything else stays.`};
+ CASES[P+'cc']=n==4?{n,mask:'cYG',alg:"Lw' U' Lw | U2 | Lw' U Lw",name:'Center Corner Swap',sub:'Last 2 centers: one on top, one in front. Wrong piece at the <b>back-left</b> of the top, the other at the <b>bottom-left</b> of the front. Swaps just those 2.'}
+  :{n,mask:'cYG',alg:"Rw U' Lw' U | Rw' U' Lw U",name:'Center Corner Swap',sub:'For the corners of the center. Wrong piece at the <b>top-left</b> corner of the front center, the other at the <b>back-right</b> corner of the top center. Swaps just those 2.'};
+ CASES[P+'cb']={n,mask:'cYG',ghost:2,alg:'Rw2 U2 Rw2',name:'Bottom Lift',sub:'Yellow bar on the bottom, in the Rw column. Only when the bottom center is not finished.'};
  const J=(key,k,hi,name,sub)=>{const h=hi?n+1-k:k;CASES[P+key]={n,mask:'eFL',ghost:1,alg:BJ(k,hi),hlh:[[-m,yo(h),m]],name,sub,
   setup:k==3?inv(BJ(2,hi))+' '+inv(BJ(3,hi)):undefined,fin:k==3?1:0}};
  if(inn){J('j3l',3,0,'Inner Join (low)','Gap at the lower inner spot on the left. Matching piece at the upper inner spot on the right.');
