@@ -757,7 +757,7 @@ const CEK={4:[],5:[3],6:[3,4],7:[4,3,5]};
 const NM={4:'four',5:'five',6:'six',7:'seven'};
 function bigSets(n){const P='b'+n,o={ctr:[],edg:[],last:[],par:[]};
  for(let k=2;k<=Math.floor(n/2);k++)o.ctr.push(P+'cl'+k);
- if(n%2)o.ctr.push(P+'cm');o.ctr.push(P+'cb');for(const k of CEK[n])o.ctr.push(P+'ce'+k);
+ if(n%2)o.ctr.push(P+'cm');o.ctr.push(P+'cb');for(const k of CEK[n])o.ctr.push(P+'ce'+k);o.ctr.push(P+'cc');
  if(n>5){o.edg.push(P+'j3l',P+'j3h')}o.edg.push(P+'j2l',P+'j2h',P+'fl');
  if(n>4){for(let k=n>5?3:2;k>=2;k--)o.last.push(P+'w'+k)}
  if(!(n%2))o.par.push(P+'of',P+'ps');return o}
@@ -779,7 +779,7 @@ function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
   <div class="watchbox"></div>
   <ul class="notes">
    <li><b>Make a bar first.</b> Turn the front (F) to line pieces up in the column the Lift uses. Single pieces work too: everything in that front column goes up, and whatever sat in the landing spot comes down.</li>
-   ${CEK[n].length?`<li><b>Last few edge-of-center pieces?</b> (Not the corners of the center.) Use the <b>Center Edge Swap</b>: turn F and U to line up the two wrong pieces like the picture. It swaps only those two, so finished parts stay put.</li>`:''}<li>Bar in the wrong column? Turn the front twice (F2) to move it to the other side.</li>
+   <li><b>Last 2 centers?</b> Hold one on top and one in front (for example orange on top, blue in front). Fix the leftover pieces with the <b>Center Corner Swap</b>${CEK[n].length?' and Center Edge Swap':''}. Turn U and F to line the wrong pieces up like the picture. Only those pieces move.</li>${CEK[n].length?`<li><b>Last few edge-of-center pieces?</b> (Not the corners of the center.) Use the <b>Center Edge Swap</b>: turn F and U to line up the two wrong pieces like the picture. It swaps only those two, so finished parts stay put.</li>`:''}<li>Bar in the wrong column? Turn the front twice (F2) to move it to the other side.</li>
    <li>Needed pieces on the left, right or back? Turn the whole cube sideways (y) to bring them to the front. The top stays on top.</li>
    <li><b>White done?</b> Flip the cube (x2) so white is on the bottom. Build yellow on top.</li>
    <li><b>Side centers:</b> start with yellow on top and green in front, then turn the cube once (z) so yellow is on the right and white on the left. Build <b>red</b> on top. Then turn the cube (x) each time to bring the next one up: <b>green</b>, then <b>orange</b>. <b>Blue</b> finishes along with orange.</li>
@@ -1031,6 +1031,8 @@ for(const n of [4,5,6,7]){const P='b'+n,m=n-1,ss=bigSets(n),yo=h=>-m+2*(h-1),inn
  for(let k=2;k<=Math.floor(n/2);k++)CASES[P+'cl'+k]={n,mask:'cYG',alg:`${k}R U2 ${k}R'`,name:'Bar Lift'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Yellow bar in the front, in the ${k}R column. Turn the top so the gap is in the matching column on the <b>left</b>.`};
  CASES[P+'cm']={n,mask:'cYG',alg:"M' U M",name:'Middle Lift',sub:"Yellow bar in the front's middle column. It lands in the top's middle row, going left to right."};
  for(const k of CEK[n])CASES[P+'ce'+k]={n,mask:'cYG',alg:`2R U' ${k}R U | 2R' U' ${k}R' U`,name:'Center Edge Swap'+(CEK[n].length>1?` (${k}R)`:''),sub:`Swaps just 2 pieces: the one in the top row of the front center, in the ${k}R column, and the one in the right column of the top center. Everything else stays.`};
+ CASES[P+'cc']=n==4?{n,mask:'cYG',alg:"2L' U' 2L | U2 | 2L' U 2L",name:'Center Corner Swap',sub:'Last 2 centers: one on top, one in front. Wrong piece at the <b>back-left</b> of the top, the other at the <b>bottom-left</b> of the front. Swaps just those 2.'}
+  :{n,mask:'cYG',alg:"2R U' 2L' U | 2R' U' 2L U",name:'Center Corner Swap',sub:'For the corners of the center. Wrong piece at the <b>top-left</b> corner of the front center, the other at the <b>back-right</b> corner of the top center. Swaps just those 2.'};
  CASES[P+'cb']={n,mask:'cYG',ghost:2,alg:'2R2 U2 2R2',name:'Bottom Lift',sub:'Yellow bar on the bottom, in the 2R column. Only when the bottom center is not finished.'};
  const J=(key,k,hi,name,sub)=>{const h=hi?n+1-k:k;CASES[P+key]={n,mask:'eFL',ghost:1,alg:BJ(k,hi),hlh:[[-m,yo(h),m]],name,sub,
   setup:k==3?inv(BJ(2,hi))+' '+inv(BJ(3,hi)):undefined,fin:k==3?1:0}};
