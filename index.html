@@ -741,8 +741,9 @@ Object.assign(MASK,{cYG:(h,c,n)=>pt(h,n)==1&&(c=='Y'||c=='G'),ctr:(h,c,n)=>pt(h,
  eFL:(h,c,n)=>pt(h,n)==1||(pt(h,n)==2&&h[0]==-(n-1)&&h[2]==n-1),eUF:(h,c,n)=>pt(h,n)==1||(pt(h,n)==2&&h[1]==n-1&&h[2]==n-1)});
 const FLIPPER="R U R' F R' F' R",FLIPG="R U R' F | R' F' R";
 const BJ=(k,hi)=>{const p=k==2?'':k;return hi?`${p}Uw' | ${FLIPG} | ${p}Uw`:`${p}Dw | ${FLIPG} | ${p}Dw'`};
-const WF=k=>`${k}R2 B2 U2 | ${k}L U2 ${k}R' U2 | ${k}R U2 F2 ${k}R | F2 ${k}L' B2 ${k}R2`;
-const ESW={4:"2R2 U2 2R2 | Uw2 2R2 2U2",6:"2-3R2 U2 2-3R2 | 3Uw2 2-3R2 2-3U2"};
+const WF=k=>`${k}R2 B2 U2 | ${k}L U2 | ${k}R' U2 | ${k}R U2 | F2 ${k}R F2 | ${k}L' B2 ${k}R2`;
+const ESW={4:"2R2 U2 | 2R2 Uw2 | 2R2 2U2",6:"2-3R2 U2 | 2-3R2 3Uw2 | 2-3R2 2-3U2"};
+const RHY='<b>Rhythm:</b> every other move is a double turn. It starts with <b>R2 B2</b> and ends with <b>B2 R2</b> (inner layers), with three "slice, U2" beats in the middle.';
 const BIG={
  4:{fixed:0,lead:'The 4x4 has no fixed centers and two "parity" cases at the end. It is the classic first big cube.',
   quirks:['<b>No fixed centers.</b> You decide where each center goes, so you have to build them in the right color order.','<b>Edges come in 2 pieces</b> that you pair up.','<b>Parity:</b> at the 3x3 stage you can get one flipped edge, or two edges swapped. Two special tricks fix them.']},
@@ -790,6 +791,12 @@ function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
   <p class="first">Hold the edge you're building at the <b>front-left</b>. Find a matching piece and bring it to the <b>front-right</b> with U, D, R or B turns (never L or F). It has to sit at the <b>opposite height</b> of the gap. The ringed piece is the one that moves.</p>
   ${b.fixed?`<p class="note">Build around the edge's middle piece. It never changes height.</p>`:''}
   ${inn?`<div class="stuck"><b>Middle out!</b> Fill the inner spots first (3Dw or 3Uw' Joins), then the outer ones (Dw or Uw' Joins). An inner Join also swaps the outer spot below or above it, which is fine while that spot is still empty.</div>`:''}
+  <div class="strip">
+   <figure class="panel"><div data-d="${P}e1"></div><figcaption><b>1. Pick an edge.</b> Any edge that isn't finished. Hold it at the front-left. Its ${n%2?'middle piece':n==4?'top piece':'top inner piece'} tells you its colors (here green and red). The other spots on that edge are <b>gaps</b>.</figcaption></figure>
+   <figure class="panel"><div data-d="${P}e2"></div><figcaption><b>2. Find a match.</b> Look all over the cube for another green-red piece. Bring it to the front-right with U, D, R or B, at the <b>opposite height</b> of a gap. Same height? Flipper.</figcaption></figure>
+   <figure class="panel"><div data-d="${P}e3"></div><figcaption><b>3. Join.</b> Do the Join card for that gap. One more piece matches. Repeat until the whole edge is green-red${inn?', inner spots first':''}.</figcaption></figure>
+  </div>
+  <p class="first">The Join cards:</p>
   <div class="cases2" data-set="${P}edg"></div>
   <div class="watchbox"></div>
   <ul class="notes">
@@ -841,7 +848,11 @@ for(const n of [4,5,6,7])document.getElementById('cube-'+n).innerHTML=bigPage(n)
  document.getElementById('bigMoves').innerHTML=BM.map(([mv,n,t])=>`<div class="mv">${iso(solved(n),n,{arrow:mv,dim:mv,label:'Move '+mv})}<b>${mv}</b><span>${t}</span></div>`).join('')}
 for(const n of [4,5,6,7]){const P='b'+n;
  DIA[P+'pc']={n,mask:'ctr',mark:'ok'};DIA[P+'pe']={n,mask:'ctrE',mark:'ok'};DIA['solved'+n]=DIA['solved'+n]||{n,mark:'ok'};
- DIA[P+'lift']={n,mask:'cYG',arrow:'2R',dim:'2R'}}
+ DIA[P+'lift']={n,mask:'cYG',arrow:'2R',dim:'2R'};
+ {const m=n-1,gy=n%2?0:(n==4?1:1),k=n>5?3:2,J=BJ(k,0),set=k==3?inv(BJ(2,0))+' '+inv(J):inv(J),home=[-m,-m+2*(k-1),m];
+  MASK[P+'g']=(h,c,nn)=>pt(h,nn)==1||(pt(h,nn)==2&&h[0]==-m&&h[2]==m&&h[1]==gy);
+  const st=build(n,'all',set),pp=st.find(t=>t.h.join()==home.join()).p;
+  DIA[P+'e1']={n,mask:P+'g',ghost:1};DIA[P+'e2']={n,mask:'eFL',ghost:1,setup:set,hl:[pp]};DIA[P+'e3']={n,mask:'eFL',ghost:1,setup:set+' '+J}}}
 {const pp=document.getElementById('paper').querySelector('.wrap');
  const sh=n=>{const P='b'+n,ss=bigSets(n);return `<div class="sheet" data-tab="${n}x${n}"><h2>${n}x${n} solution</h2>
 <article class="step"><div class="num">1</div><div class="body"><h3>Centers</h3><ul><li>Build each center on top, taking pieces from the front. Order: white (then x2 so it's on the bottom), yellow, red, green, orange, blue. For the sides: yellow top, green front, then z (yellow right, white left) and build red on top; x to bring up green, then orange. Blue finishes with orange.</li><li>Lifts only change the top and front. Never take pieces from a finished center.${BIG[n].fixed?'':' Color order: yellow top, green front, orange right, blue back, red left.'}</li></ul><div class="cases2" data-set="${P}ctr"></div></div></article>
@@ -1028,9 +1039,9 @@ for(const n of [4,5,6,7]){const P='b'+n,m=n-1,ss=bigSets(n),yo=h=>-m+2*(h-1),inn
  J('j2l',2,0,(inn?'Outer':'Edge')+' Join (low)',`Gap ${inn?'at the lowest spot':'low'} on the left. Matching piece ${inn?'at the highest spot':'high'} on the right.`);
  J('j2h',2,1,(inn?'Outer':'Edge')+' Join (high)',`Gap ${inn?'at the highest spot':'high'} on the left. Matching piece ${inn?'at the lowest spot':'low'} on the right.`);
  CASES[P+'fl']={n,mask:'eFL',ghost:1,alg:FLIPG,setup:inv(BJ(2,0))+' '+inv(FLIPPER),hlh:[[-m,yo(2),m]],name:'Flipper',sub:'Matching piece at the <b>same</b> height as the gap? The Flipper flips the right edge. Then do the Join.',fin:1};
- for(let k=2;k<=3;k++)CASES[P+'w'+k]={n,mask:'eUF',alg:WF(k),name:'Wing Flip'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Last edge at the top front. Its ${inn?(k==2?'outer':'inner')+' ':''}pieces are swapped around the middle.`};
- if(!(n%2)){CASES[P+'of']={n,view:'top',alg:WF(n==4?2:'2-3'),name:'Edge Flip',sub:'One edge flipped. Hold it at the top front.'};
-  CASES[P+'ps']={n,view:'top',alg:ESW[n],name:'Edge Swap',sub:'Two edges swapped across. Hold them at the front and back.'}}
+ for(let k=2;k<=3;k++)CASES[P+'w'+k]={n,mask:'eUF',alg:WF(k),name:'Wing Flip'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Last edge at the top front. Its ${inn?(k==2?'outer':'inner')+' ':''}pieces are swapped around the middle. Same moves as the 4x4 Edge Flip, using the ${k}R and ${k}L layers.`};
+ if(!(n%2)){CASES[P+'of']={n,view:'top',alg:WF(n==4?2:'2-3'),name:'Edge Flip',sub:'One edge flipped. Hold it at the top front. '+RHY};
+  CASES[P+'ps']={n,view:'top',alg:ESW[n],name:'Edge Swap',sub:'Two edges swapped across. Hold them at the front and back. <b>Rhythm:</b> all double turns. Inner R2, then a top, three times: U2, then 2 layers, then just the inner layer.'}}
  Object.assign(SETS,{[P+'ctr']:ss.ctr,[P+'edg']:ss.edg,[P+'last']:ss.last,[P+'par']:ss.par})}
 
 document.querySelectorAll('[data-set]').forEach(el=>{el.innerHTML=SETS[el.dataset.set].map(caseCard).join('')});
