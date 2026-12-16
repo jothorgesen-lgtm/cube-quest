@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cube Quest</title>
+<meta name="claude:search" content="A kid-friendly guide to solving the 2x2 and 3x3 puzzle cubes with the beginner layer-by-layer method. It teaches move notation with pictures and letters, shows each step with colored cube diagrams you can step through move by move, and has a level-up checklist, a stopwatch and printable certificates. Bright yellow and blue pages that also print as booklets.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0b46b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cube Quest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#151922,#eef1f6);--mut:light-dark(#4a5263,#aab3c5);--soft:light-dark(#f1f4fa,#182033);--line:light-dark(#dce2ec,#2a3550);--blue:#0b46b8;--bink:light-dark(#0b46b8,#9dbcff);--yel:#ffd500;--red:#d7192f;--grn:light-dark(#00843d,#4cd38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}
+h2{font-size:clamp(32px,5vw,46px);margin-bottom:12px}
+h3{font-size:26px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--bink)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{background:var(--blue);color:#fff;padding:0 max(5vw,16px);position:relative;z-index:5}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;padding:14px 14px;min-height:48px;border-bottom:4px solid transparent}
+nav a.on{border-color:var(--yel)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav .brand{color:var(--yel);font-size:22px;padding-right:10px;flex:none;white-space:nowrap}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.hero{background:var(--yel);color:#151922}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{font-size:20px}
+.hero svg{width:100%;height:auto;max-height:440px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:300px}}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.path a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:18px;padding:18px;border:2px solid var(--line)}
+.path a:hover{border-color:var(--blue)}
+.path b{font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;display:block}
+.path small{color:var(--mut);display:block;margin:4px 0 10px;font-size:15px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grn);width:0}
+.view{display:none}.view.show{display:block}
+.lead{font-size:19px;color:var(--mut)}
+.step{border-top:2px solid var(--line);padding:28px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 18px}
+.num{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 28px Fredoka,sans-serif}
+.step>.body{grid-column:2}
+@media(max-width:600px){.step{grid-template-columns:1fr}.step>.body{grid-column:1}.num{margin-bottom:10px}}
+.pill{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:99px;padding:2px 12px;font-size:15px}
+.trick{background:var(--soft);border-radius:18px;padding:16px;margin:14px 0}
+.trick h4{margin:0 0 8px;font:600 22px Fredoka,sans-serif}
+.alg{font:800 22px Nunito,sans-serif;letter-spacing:.04em}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tile{width:70px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:4px 2px 2px;text-align:center;font:800 18px Nunito,sans-serif;cursor:pointer}
+.tile svg{width:56px;height:62px;display:block;margin:0 auto}
+.tile.done{opacity:.45}
+.tile.now{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.stage{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.stage svg.big{width:min(240px,60vw);height:auto}
+.stage svg.top{width:min(160px,40vw);height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+button,select{font:800 16px Nunito,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);color:var(--bink);padding:6px 14px;cursor:pointer}
+button.main{background:var(--blue);color:#fff}
+.status{font-weight:700;color:var(--mut)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.case{background:var(--soft);border-radius:16px;padding:10px;text-align:center;font-weight:700}
+.case svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto 6px}
+.check,.stuck{border-radius:14px;padding:12px 16px;margin-top:12px}
+.check{background:light-dark(#e6f6ec,#123222)}
+.stuck{background:light-dark(#fff3cc,#3a3010)}
+.check b,.stuck b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+ul,ol{padding-left:22px;margin:0 0 12px}li{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:16px 0}
+.mv{background:var(--soft);border-radius:16px;padding:10px;text-align:center}
+.mv svg{width:100%;max-width:140px;height:auto}
+.mv b{font:600 30px Fredoka,sans-serif;display:block}
+.mv span{font-size:15px;color:var(--mut);display:block;line-height:1.35}
+.quest{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.qcol{background:var(--soft);border-radius:18px;padding:18px}
+.qcol label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.qcol input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--grn)}
+.timer{background:var(--blue);color:#fff;border-radius:22px;padding:22px;text-align:center;margin:24px 0}
+.timer .t{font:600 clamp(56px,12vw,110px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;margin:10px 0}
+.timer button{border-color:#fff;color:#fff;background:transparent}
+.timer button.main{background:var(--yel);color:#151922;border-color:var(--yel);font-size:20px;padding:10px 30px}
+.timer select{border-color:#fff;background:var(--blue);color:#fff}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.cert{background:#fff;color:#151922;border:10px solid var(--yel);outline:3px solid var(--blue);outline-offset:-16px;border-radius:8px;padding:34px 26px;text-align:center}
+.cert h3{font-size:30px;color:#0b46b8}
+.cert .nm{font:600 34px Fredoka,sans-serif;border-bottom:2px solid #151922;min-height:46px;margin:12px auto;max-width:90%}
+.cert .lock{color:#4a5263;font-size:15px}
+.cert .dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.cert .dots i{width:18px;height:18px;border-radius:4px;display:block}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 20px}
+.namebox input{font:700 18px Nunito,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:6px 12px;background:var(--bg);color:var(--ink)}
+.note{font-size:15px;color:var(--mut)}
+footer{background:var(--blue);color:#fff}
+.soon{border:2px dashed var(--line)!important}
+.rule{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--soft);border-radius:18px;padding:10px 16px;margin:8px 0 6px}
+.rule svg{width:190px;max-width:100%;height:auto;flex:none}.rule p{margin:0;font-size:18px;flex:1 1 220px}
+.first{font-size:18px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:12px 0;align-items:stretch}
+.panel{background:var(--soft);border-radius:18px;padding:12px;margin:0;display:flex;flex-direction:column;gap:8px}
+.panel>div>svg{width:100%;max-width:250px;height:auto;display:block;margin:0 auto}
+.panel figcaption{font-size:16px;line-height:1.4}
+.panel.wide{grid-column:span 2}
+@media(max-width:520px){.panel.wide{grid-column:auto}}
+@media(min-width:521px){.panel.wide .player{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}.panel.wide .stage{grid-row:span 3;flex-direction:column}.panel.wide .stage svg.big{width:190px}.panel.wide .stage svg.top{width:130px}}
+.panel.bad{background:light-dark(#fff3cc,#3a3010)}
+.bigq{font:600 44px/1.05 Fredoka,sans-serif;text-align:center;color:var(--red);padding:30px 0}
+.grp{display:inline-flex;gap:6px;padding:4px;border-radius:14px;background:light-dark(#dfe6f3,#24304a)}
+.tile{display:inline-block;cursor:default}
+details{background:var(--soft);border-radius:14px;padding:10px 16px;margin-top:8px}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+button:disabled{opacity:.45;cursor:default}
+.plan{background:var(--soft);border-radius:18px;padding:16px;margin:10px 0}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pc{background:var(--bg);border-radius:14px;padding:8px;font-size:14px;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.pc svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto}
+.pc b{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+.goal{font-size:18px;background:light-dark(#e6f6ec,#123222);border-radius:12px;padding:6px 12px;display:inline-block}
+@media print{
+ nav,.ctl,.timer,.namebox,.noprint,footer{display:none!important}
+ .view{display:block!important}
+ section.view{break-before:page}
+ section#home{break-before:auto}
+ .trick,.case,.mv,.cert,.qcol,.check,.stuck,h3,ol,.panel,.rule{break-inside:avoid}
+ .panel .tiles{gap:4px}
+ .strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .panel.wide{grid-column:span 2}
+ .panel.wide .player{display:block}
+ .panel .stage svg.big{width:130px!important}
+ .panel .stage svg.top{width:90px!important}
+ .status{display:none}
+ .panel{padding:8px}
+ .panel figcaption{font-size:12px}
+ .tile{width:44px}.tile svg{width:36px;height:40px}
+ h3{break-after:avoid}
+ #certHead{break-before:page}
+ .cert{padding:20px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;color:#151922;font-size:14px}
+ .band{padding-block:8px}
+ .tile{width:58px}.tile svg{width:46px;height:50px}
+ .stage svg.big{width:190px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <span class="brand">Cube Quest</span>
+ <a href="#home" data-v="home">Start</a>
+ <a href="#moves" data-v="moves">Moves</a>
+ <a href="#cube-2" data-v="cube-2">2x2</a>
+ <a href="#cube-3" data-v="cube-3">3x3</a>
+ <a href="#levels" data-v="levels">Levels</a>
+</div></nav>
+
+<section class="view" id="home">
+ <div class="hero band"><div class="wrap">
+  <div>
+   <h1>Cube Quest</h1>
+   <p style="margin-top:14px">Learn to solve your cubes one level at a time. Start with the 2x2, then the 3x3. Each step has pictures you can tap through, one move at a time.</p>
+   <p><b>You don't need to be fast. You just need to follow the steps.</b></p>
+  </div>
+  <svg id="heroArt" viewBox="0 0 640 440" role="img" aria-label="A 3x3 cube and a 2x2 cube"></svg>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Your path</h2>
+  <p class="lead">Go in this order. Tick things off on the Levels page as you go.</p>
+  <div class="path">
+   <a href="#moves"><b>1. Learn the moves</b><small>Letters like R and U' and what they mean. About 10 minutes.</small><div class="bar"><i data-bar="moves"></i></div></a>
+   <a href="#cube-2"><b>2. Solve the 2x2</b><small>3 steps and 3 tricks. The best first cube.</small><div class="bar"><i data-bar="two"></i></div></a>
+   <a href="#cube-3"><b>3. Solve the 3x3</b><small>7 steps. You'll already know 3 of them from the 2x2.</small><div class="bar"><i data-bar="three"></i></div></a>
+   <a class="soon" href="#levels"><b>4. Bigger cubes</b><small>4x4 to 7x7 come next, once the 3x3 feels easy.</small><div class="bar"><i></i></div></a>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+   <div>
+    <h3>Your cube's colors</h3>
+    <p>Every cube in your set uses the same colors. Some colors are always opposite each other, so they never touch on the same piece:</p>
+    <ul><li><b>White</b> is opposite <b>yellow</b></li><li><b>Red</b> is opposite <b>orange</b></li><li><b>Blue</b> is opposite <b>green</b></li></ul>
+    <p>In this guide you always hold the cube with <b>yellow on top</b> and <b>white on the bottom</b>. If green faces you, orange is on your right and red is on your left.</p>
+   </div>
+   <div class="case"><div data-d="colormap"></div>Yellow on top, green in front, orange on the right</div>
+  </div>
+  <p class="note" style="margin-top:20px">For grown-ups: use your browser's Print command to print the whole guide as a booklet. Each part starts on a new page, and the certificates print at the end.</p>
+ </div></div>
+</section>
+
+<section class="view" id="moves"><div class="band"><div class="wrap">
+ <h2>Learn the moves</h2>
+ <p class="lead">Cube solvers write moves as letters. Once you know them, you can follow any guide or video.</p>
+ <div class="grid2">
+  <div>
+   <h3>Holding the cube</h3>
+   <p>The side facing you is the <b>Front</b>. The others are <b>Up</b> (the top), <b>Down</b> (the bottom), <b>Right</b> and <b>Left</b>.</p>
+   <p>Each move uses the first letter: <b>F</b>, <b>U</b>, <b>D</b>, <b>R</b> and <b>L</b>.</p>
+   <ul>
+    <li>A letter on its own means turn that side <b>clockwise</b>, the way a clock's hands go, as if you were looking straight at that side.</li>
+    <li>A little mark after the letter, like <b>R'</b>, means turn it the <b>other way</b>. Say it "R prime".</li>
+    <li>A <b>2</b>, like <b>U2</b>, means turn it <b>twice</b>.</li>
+   </ul>
+  </div>
+  <div class="case"><div data-d="hold"></div>Up, Front and Right</div>
+ </div>
+ <h3 style="margin-top:20px">Every move you need</h3>
+ <p>The arrow shows which way the colored layer turns. The grey part stays still.</p>
+ <div class="moves" id="moveList"></div>
+ <div class="trick">
+  <h4>Warm-up: the Elevator</h4>
+  <p>Your first trick is four moves: <span class="alg">R U R' U'</span>. Right side up, top to the left, right side down, top back to the right.</p>
+  <div class="tiles" data-t="R U R' U'" data-n="3"></div>
+  <p><b>Magic test:</b> start with a solved cube and do the Elevator <b>6 times</b>. The cube goes all messy, then comes back solved! If it doesn't, one move was wrong. Try again slowly.</p>
+ </div>
+ <div class="stuck"><b>Tip:</b> keep your thumbs on the front. For R, your right hand pushes the right side up, away from you. For R', it pulls down toward you.</div>
+</div></div></section>
+
+<section class="view" id="cube-2"><div class="band"><div class="wrap">
+ <h2>Solve the 2x2</h2>
+ <p class="lead">3 steps. Follow the pictures from left to right. Tap <b>Next move</b> to watch each trick, one turn at a time.</p>
+ <div class="rule"><div data-d="hold2"></div><p><b>Always hold it like this:</b> white on the bottom, yellow on top.</p></div>
+ <div class="plan"><h3>The plan</h3><p><b>Method:</b> layer by layer. First the white layer on the bottom. Then move the top corners to their spots. Then twist them so yellow is on top.</p><div class="pg"><div class="pc"><div data-d="s2ok"></div><b>1. White layer</b><span>White on the bottom, and each side's bottom row matches.</span></div><div class="pc"><div data-d="s2fitall"></div><b>2. Corners to their spots</b><span>Each top corner sits in its own spot. Some are still twisted.</span></div><div class="pc"><div data-d="solved2"></div><b>3. Twist corners</b><span>Twist each corner until yellow is on top. Solved!</span></div></div></div>
+
+ <article class="step"><div class="num">1</div><div class="body">
+  <h3>White on the bottom</h3><p class="goal"><b>Goal:</b> Make the bottom white, with each side's bottom row one color.</p>
+  <p class="first">Start: put any one white corner on the bottom, white facing down. Then add the other three, one at a time.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="s2find"></div><figcaption><b>1. Find</b> a white corner on top. Turn the top until it's right here, over an empty spot.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="elev2"></div><figcaption><b>2. Elevator.</b> Do it again and again until the white sticker is on the bottom.</figcaption></figure>
+   <figure class="panel"><div data-d="s2ok"></div><figcaption><b>3. Check.</b> Each side's bottom row is one color.</figcaption></figure>
+   <figure class="panel bad"><div data-d="s2bad"></div><figcaption><b>Colors don't match?</b> Hold that corner at the bottom-front-right. Do the Elevator once to pop it out, then try a different spot.</figcaption></figure>
+  </div>
+ </div></article>
+
+ <article class="step"><div class="num">2</div><div class="body">
+  <h3>Move the top corners to their spots</h3><p class="goal"><b>Goal:</b> Get every top corner into its own spot. Don't worry if they're twisted.</p>
+  <p class="first">A corner <b>fits</b> when its colors match the colors under it. Twisted is OK. Turn the top all the way around once and look for one of these. The flat sides drawn around the cube show the sides you can't see.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="s2fit"></div><figcaption><b>A. Exactly 1 fits.</b> Hold it here, at the front-right. Do the Corner Shuffle. Not done? Do it once more without turning anything. (See 2 fit side by side? Keep turning the top. You'll find a turn where just 1 fits.)</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="shuf2"></div><figcaption><b>Corner Shuffle.</b> The front-right corner stays put. The other three move around.</figcaption></figure>
+   <figure class="panel"><div data-d="s2diag"></div><figcaption><b>B. 2 fit across from each other</b> (outlined), and you can't get just 1? Hold one of them at the front-right like this and Shuffle once. Then turn the top until exactly 1 fits, and Shuffle once more. Done!</figcaption></figure>
+  </div>
+ </div></article>
+
+ <article class="step"><div class="num">3</div><div class="body">
+  <h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> Twist each corner until all the yellow is on top. Solved!</p>
+  <p class="first">Never turn the whole cube in this step. Only the top turns between corners.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="t2a"></div><figcaption><b>1. Hold</b> a corner whose yellow is <b>not</b> on top, here at the front-right.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="twist2" data-top="1"></div><figcaption><b>Twister: down, down, up, up.</b> Right side down, bottom down, right side up, bottom up. Repeat until the corner in the red ring has yellow on top (2 or 4 times). <b>Always finish all 4 moves</b>, even if yellow pops up in the middle. A green check means that corner is done. Then tap <b>Turn top</b> to bring the next one into the ring.</figcaption></figure>
+   <figure class="panel"><div data-d="t2b"></div><figcaption><b>2. Yellow is up!</b> The bottom looks broken. That's normal. Keep going.</figcaption></figure>
+   <figure class="panel"><div data-d="t2c"></div><figcaption><b>3. Finish the last "up, up" first.</b> Then turn only the top until the next twisted corner is at the front-right. Twister again until its yellow is up.</figcaption></figure>
+   <figure class="panel"><div data-d="t2d"></div><figcaption><b>4. All yellow is on top.</b> The bottom fixed itself!</figcaption></figure>
+   <figure class="panel"><div data-d="t2e"></div><figcaption><b>5. Turn the top</b> until the sides line up. Solved!</figcaption></figure>
+  </div>
+ </div></article>
+</div></div></section>
+
+<section class="view" id="cube-3"><div class="band"><div class="wrap">
+ <h2>Solve the 3x3</h2>
+ <p class="lead">7 steps. Steps 2, 6 and 7 are the same tricks as the 2x2. The middle piece of each side is the <b>center</b>. Centers never move, so they show you each side's color.</p>
+ <div class="rule"><div data-d="hold3"></div><p><b>Always hold it like this:</b> yellow center on top, white center on the bottom.</p></div>
+ <div class="plan"><h3>The plan</h3><p><b>Method:</b> the classic beginner method, layer by layer. Bottom layer (white), then the middle layer, then the top (yellow) in four small steps: cross, edges, corner spots, corner twists.</p><div class="pg"><div class="pc"><div data-d="crossok"></div><b>1. White cross</b><span>A white cross on the bottom, with edges matching the centers.</span></div><div class="pc"><div data-d="s3wok"></div><b>2. White corners</b><span>The whole bottom layer is done.</span></div><div class="pc"><div data-d="s3mok"></div><b>3. Middle layer</b><span>The bottom two layers are done.</span></div><div class="pc"><div data-d="ycross"></div><b>4. Yellow cross</b><span>A yellow cross on top. Corners don't matter yet.</span></div><div class="pc"><div data-d="edgesok"></div><b>5. Yellow edges</b><span>The cross edges match the centers on the sides.</span></div><div class="pc"><div data-d="s3fitall"></div><b>6. Corners to spots</b><span>Each top corner sits in its own spot, maybe twisted.</span></div><div class="pc"><div data-d="solved3"></div><b>7. Twist corners</b><span>Twist each corner until yellow is on top. Solved!</span></div></div></div>
+
+ <article class="step"><div class="num">1</div><div class="body">
+  <h3>Daisy, then white cross</h3><p class="goal"><b>Goal:</b> A white cross on the bottom, each edge matching the center next to it.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="daisy"></div><figcaption><b>1. Make a daisy.</b> Put the 4 white edges around the yellow center, white facing up.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="cross3"></div><figcaption><b>2. Match and flip.</b> Turn the top until a petal's other color is over its matching center. Turn that side twice. Do all 4 petals.</figcaption></figure>
+   <figure class="panel"><div data-d="crossok"></div><figcaption><b>3. Check</b> the bottom: a white cross. Each edge matches the center next to it.</figcaption></figure>
+  </div>
+  <details><summary>Help making the daisy</summary><ul>
+   <li>White edge in the middle layer? Turn its side so it goes up to the top.</li>
+   <li>A petal is already in that spot? Turn the top first to make room.</li>
+   <li>White edge on the bottom? Turn its side twice.</li>
+   <li>White edge on top but white facing sideways? Turn its side once, then bring it up.</li>
+  </ul></details>
+ </div></article>
+
+ <article class="step"><div class="num">2</div><div class="body">
+  <h3>White corners</h3><p class="goal"><b>Goal:</b> Finish the whole white bottom layer.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="s3find"></div><figcaption><b>1. Find</b> a white corner on top. Turn the top until it's between the two centers with its colors. Hold it here.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="elev3"></div><figcaption><b>2. Elevator</b> again and again until white is on the bottom.</figcaption></figure>
+   <figure class="panel"><div data-d="s3wok"></div><figcaption><b>3. Check.</b> Bottom all white. Each side's bottom row matches its center.</figcaption></figure>
+  </div>
+  <details><summary>A white corner is stuck on the bottom</summary><p>Hold it at the bottom-front-right and do the Elevator once. It pops up to the top. Now use it like any other corner.</p></details>
+ </div></article>
+
+ <article class="step"><div class="num">3</div><div class="body">
+  <h3>Middle layer</h3><p class="goal"><b>Goal:</b> Fill in the 4 middle edges so the bottom two layers are done.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="s3edge"></div><figcaption><b>1. Find</b> a top edge with <b>no yellow</b>. Turn the top until its front color matches the center under it.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="right3"></div><figcaption><b>2a. Top color matches the right center?</b> Right Swing.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="left3"></div><figcaption><b>2b. Top color matches the left center?</b> Left Swing.</figcaption></figure>
+   <figure class="panel"><div data-d="s3mok"></div><figcaption><b>3. Check.</b> Two full rows on every side.</figcaption></figure>
+  </div>
+  <details><summary>An edge is stuck in the middle layer</summary><p>Hold it at the front-right and do the Right Swing once. It pops up to the top. Now use it like any other edge.</p></details>
+ </div></article>
+
+ <article class="step"><div class="num">4</div><div class="body">
+  <h3>Yellow cross</h3><p class="goal"><b>Goal:</b> Make a yellow cross on top.</p>
+  <p class="first">Only look at the yellow edges. Ignore the corners.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="ydot"></div><figcaption><b>Dot:</b> any way</figcaption></figure>
+   <figure class="panel"><div data-d="yl"></div><figcaption><b>L:</b> hold it exactly like this</figcaption></figure>
+   <figure class="panel"><div data-d="yline"></div><figcaption><b>Line:</b> hold it sideways</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="fal3" data-top="1"></div><figcaption><b>Cross Maker.</b> Look at the shape again and repeat until you get the cross.</figcaption></figure>
+   <figure class="panel"><div data-d="ycross"></div><figcaption><b>Done!</b> A yellow cross.</figcaption></figure>
+  </div>
+ </div></article>
+
+ <article class="step"><div class="num">5</div><div class="body">
+  <h3>Line up the yellow edges</h3><p class="goal"><b>Goal:</b> Turn the cross edges so each one matches the center below it.</p>
+  <p class="first">Turn the top until 2 edges match the centers under them. The dots show the centers.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="eadj"></div><figcaption><b>Side by side:</b> hold them at the back and right, like this.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="sune3" data-top="1"></div><figcaption><b>Edge Swapper,</b> then tap <b>Turn top</b> once. All 4 match!</figcaption></figure>
+   <figure class="panel"><div data-d="eopp"></div><figcaption><b>Across from each other?</b> Do the Edge Swapper once. Then look again.</figcaption></figure>
+  </div>
+ </div></article>
+
+ <article class="step"><div class="num">6</div><div class="body">
+  <h3>Move the top corners to their spots</h3><p class="goal"><b>Goal:</b> Get every top corner into its own spot. Twisted is OK.</p>
+  <p class="first">Like the 2x2, but <b>don't turn the top</b>. A corner fits when its colors match the 3 centers around it. Twisted is OK.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="s3fit"></div><figcaption><b>1. Hold</b> a corner that fits right here. None fit? Do the Shuffle once anywhere first.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="shuf3"></div><figcaption><b>2. Corner Shuffle.</b> Check. Not all fit? Do it once more.</figcaption></figure>
+   <figure class="panel"><div data-d="s3fitall"></div><figcaption><b>3. All 4 fit.</b> Some are twisted. That's next!</figcaption></figure>
+  </div>
+ </div></article>
+
+ <article class="step"><div class="num">7</div><div class="body">
+  <h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> Twist each corner until all the yellow is on top. Solved!</p>
+  <p class="first">Never turn the whole cube in this step. Only the top turns between corners.</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="t3a"></div><figcaption><b>1. Hold</b> a corner whose yellow is <b>not</b> on top, here at the front-right.</figcaption></figure>
+   <figure class="panel wide"><div class="player" data-p="twist3" data-top="1"></div><figcaption><b>Twister: down, down, up, up.</b> Right side down, bottom down, right side up, bottom up. Repeat until the corner in the red ring has yellow on top (2 or 4 times). <b>Always finish all 4 moves</b>, even if yellow pops up in the middle. A green check means that corner is done. Then tap <b>Turn top</b> to bring the next one into the ring.</figcaption></figure>
+   <figure class="panel"><div data-d="t3b"></div><figcaption><b>2. Yellow is up!</b> The bottom looks broken. That's normal. Keep going.</figcaption></figure>
+   <figure class="panel"><div data-d="t3c"></div><figcaption><b>3. Finish the last "up, up" first.</b> Then turn only the top until the next twisted corner is at the front-right. Twister again until its yellow is up.</figcaption></figure>
+   <figure class="panel"><div data-d="t3d"></div><figcaption><b>4. All yellow is on top.</b> The bottom fixed itself!</figcaption></figure>
+   <figure class="panel"><div data-d="t3e"></div><figcaption><b>5. Turn the top</b> until the sides line up. Solved!</figcaption></figure>
+  </div>
+ </div></article>
+</div></div></section>
+<section class="view" id="levels"><div class="band"><div class="wrap">
+ <h2>Levels</h2>
+ <p class="lead">Tick each quest when you do it. Finish "solved without the guide" to unlock that cube's certificate.</p>
+ <div class="namebox"><label for="kidName"><b>Your name</b></label><input id="kidName" autocomplete="off" placeholder="Type your name"></div>
+ <div class="quest" id="quests"></div>
+ <div class="timer">
+  <h3>Stopwatch</h3>
+  <div><label for="tCube">Cube </label><select id="tCube"><option value="two">2x2</option><option value="three">3x3</option></select></div>
+  <div class="t" id="tShow">0.00</div>
+  <div class="ctl" style="justify-content:center"><button class="main" id="tGo">Start</button><button id="tReset">Reset</button></div>
+  <p id="tBest" style="margin:10px auto 0">Best: none yet</p>
+  <p class="note" style="color:#dbe6ff;margin:6px auto 0">Tip: on a computer, press the space bar to start and stop.</p>
+ </div>
+ <h2 id="certHead">Certificates</h2>
+ <div class="certs" id="certs"></div>
+</div></div></section>
+
+<footer class="band"><div class="wrap"><p style="margin:0">Cube Quest. Beginner method for the 2x2 and 3x3. More levels and bigger cubes coming soon.</p></div></footer>
+
+<script>
+{
+const COL={Y:'#ffd500',W:'#ffffff',G:'#009b48',B:'#0046ad',O:'#ff6a13',R:'#c8102e',X:'#b9bec7'};
+const rot=([x,y,z],a,s)=>a==0?[x,-s*z,s*y]:a==1?[s*z,y,-s*x]:[-s*y,s*x,z];
+const AX={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1],y:[1,0,-1],x:[0,0,-1],z:[2,0,-1]};
+const FACES=[[[0,1,0],'Y'],[[0,-1,0],'W'],[[0,0,1],'G'],[[0,0,-1],'B'],[[1,0,0],'O'],[[-1,0,0],'R']];
+function solved(n){const m=n-1,st=[];for(let x=-m;x<=m;x+=2)for(let y=-m;y<=m;y+=2)for(let z=-m;z<=m;z+=2){const p=[x,y,z];for(const[nr,c]of FACES){const a=nr.findIndex(v=>v);if(p[a]==nr[a]*m)st.push({p,nr,c,h:p,show:true})}}return st}
+function turn(st,mv,n){const[a,side,sg]=AX[mv[0]];const k=mv[1]=="'"?3:mv[1]=='2'?2:1;const m=n-1;return st.map(s=>{if(side&&s.p[a]!=side*m)return s;let p=s.p,nr=s.nr;for(let i=0;i<k;i++){p=rot(p,a,sg);nr=rot(nr,a,sg)}return{...s,p,nr}})}
+const doAlg=(st,alg,n)=>alg.trim()?alg.trim().split(/\s+/).reduce((s,m)=>turn(s,m,n),st):st;
+const inv=alg=>alg.trim().split(/\s+/).reverse().map(m=>m.endsWith("'")?m[0]:m.endsWith('2')?m:m+"'").join(' ');
+const zc=h=>h.filter(v=>v==0).length;
+const MASK={all:()=>true,
+ bot:(h,c,n)=>h[1]==-(n-1)||zc(h)==2,
+ cross:(h)=>(h[1]==-2&&zc(h)==1)||zc(h)==2,
+ f2l:(h,c,n)=>h[1]<n-1||zc(h)==2,
+ yel:(h,c,n)=>h[1]<n-1||zc(h)==2||(zc(h)==1&&c=='Y'),
+ edg:(h,c,n)=>h[1]<n-1||zc(h)>=1};
+function build(n,mask,setup){const st=solved(n);st.forEach(s=>s.show=MASK[mask||'all'](s.h,s.c,n));return doAlg(st,setup||'',n)}
+const P=q=>[(q[0]-q[2])*.866,-q[1]+(q[0]+q[2])*.5];
+const pts=a=>a.map(q=>P(q).map(v=>v.toFixed(3)).join(',')).join(' ');
+function inLayer(s,mv,n){if(!mv)return true;const[a,side]=AX[mv[0]];return !side||s.p[a]==side*(n-1)}
+function arrow(mv,n){const b=mv[0],c=(n-1)/n,e=1.05;let q;
+ if(b=='F'){q=[];for(let i=0;i<=16;i++){const t=(150-i*16.875)*Math.PI/180;q.push([.55*Math.cos(t),.55*Math.sin(t),e])}}
+ else q={R:[[c,-.8,e],[c,.97,e],[c,e,.97],[c,e,-.55]],L:[[-c,e,-.55],[-c,e,.97],[-c,.97,e],[-c,-.8,e]],
+  U:[[e,c,-.55],[e,c,.97],[.97,c,e],[-.8,c,e]],D:[[-.8,-c,e],[.97,-c,e],[e,-c,.97],[e,-c,-.55]],
+  y:[[e,0,-.55],[e,0,.97],[.97,0,e],[-.8,0,e]]}[b];
+ if(mv.includes("'"))q=[...q].reverse();
+ const s=q.map(P),d='M'+s.map(v=>v.map(x=>x.toFixed(3)).join(' ')).join('L');
+ const[a1,a2]=[s[s.length-2],s[s.length-1]];let dx=a2[0]-a1[0],dy=a2[1]-a1[1];const L=Math.hypot(dx,dy);dx/=L;dy/=L;
+ const tip=[a2[0]+dx*.2,a2[1]+dy*.2],l=[a2[0]-dy*.17,a2[1]+dx*.17],r=[a2[0]+dy*.17,a2[1]-dx*.17];
+ const head=[tip,l,r].map(v=>v.map(x=>x.toFixed(3)).join(',')).join(' ');
+ let t='';if(mv.includes('2'))t=`<text x="${(tip[0]+.15).toFixed(2)}" y="${(tip[1]-.15).toFixed(2)}" font-size=".55" font-weight="800" font-family="Nunito,sans-serif" fill="#111" stroke="#fff" stroke-width=".12" paint-order="stroke">2×</text>`;
+ return `<g stroke-linecap="round" stroke-linejoin="round"><path d="${d}" fill="none" stroke="#fff" stroke-width=".2"/><polygon points="${head}" fill="#fff" stroke="#fff" stroke-width=".14"/><path d="${d}" fill="none" stroke="#151922" stroke-width=".1"/><polygon points="${head}" fill="#151922"/></g>${t}`}
+function markSvg(k,x,y){if(!k)return '';const ok=k=='ok';return `<g transform="translate(${x} ${y})"><circle r=".42" fill="${ok?'#00a650':'#d7192f'}" stroke="#fff" stroke-width=".08"/>${ok?'<path d="M-.2 0 L-.05 .15 L.22 -.15" fill="none" stroke="#fff" stroke-width=".11" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M-.16 -.16 L.16 .16 M.16 -.16 L-.16 .16" stroke="#fff" stroke-width=".11" stroke-linecap="round"/>'}</g>`}
+function iso(st,n,o={}){
+ const body=[[[0,1,0],[[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]]],[[0,0,1],[[-1,1,1],[1,1,1],[1,-1,1],[-1,-1,1]]],[[1,0,0],[[1,1,1],[1,1,-1],[1,-1,-1],[1,-1,1]]]];
+ const h=.43*2/n*.95;let hl='',g='';
+ const stick=(s,off)=>{const nr=s.nr;const ctr=s.p.map((v,i)=>v/n+nr[i]/n+off[i]);const ax=[0,1,2].filter(i=>!nr[i]);
+  const corner=(u,v)=>ctr.map((x,i)=>x+(i==ax[0]?u*h:0)+(i==ax[1]?v*h:0));
+  const poly=[corner(1,1),corner(1,-1),corner(-1,-1),corner(-1,1)];
+  const f=s.show&&!(o.dim&&!inLayer(s,o.dim,n))?COL[s.c]:COL.X;
+  let r=`<polygon points="${pts(poly)}" fill="${f}" stroke="${f}" stroke-width=".03" stroke-linejoin="round"/>`;
+  if(o.hl&&o.hl.some(q=>q.join()==s.p.join()))hl+=`<polygon points="${pts(poly)}" fill="none" stroke="#fff" stroke-width=".16" stroke-linejoin="round"/><polygon points="${pts(poly)}" fill="none" stroke="#d7192f" stroke-width=".08" stroke-linejoin="round"/>`;
+  return r};
+ if(o.ghost){const G=1.25;
+  for(const[nv,lab]of[[[-1,0,0],o.labels?'Left (L)':'left side'],[[0,0,-1],o.labels?'Back (B)':'back'],...(o.ghost==2?[[[0,-1,0],o.labels?'Down (D)':'bottom']]:[])]){const a=nv.findIndex(v=>v),off=nv.map(v=>v*G);
+   const t=[0,1,2].filter(i=>i!=a);const pc=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([u,v])=>{const q=[0,0,0];q[a]=nv[a]+off[a];q[t[0]]=u*1.03;q[t[1]]=v*1.03;return q});
+   g+=`<polygon points="${pts(pc)}" fill="#202226" opacity=".9" stroke="#202226" stroke-width=".05" stroke-linejoin="round"/>`;
+   for(const s of st)if(s.nr.join()==nv.join())g+=stick(s,off);
+   const lc=nv.map(v=>v*(1+G));if(a==1)lc[0]=-1.45,lc[2]=1.45;else if(a==0)lc[1]=1.3;else lc[1]=1.3;
+   const[x,y]=P(lc);g+=`<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle" font-size=".34" font-weight="800" font-family="Nunito,sans-serif" fill="currentColor">${lab}</text>`}}
+ g+=body.map(([,c])=>`<polygon points="${pts(c)}" fill="#202226" stroke="#202226" stroke-width=".06" stroke-linejoin="round"/>`).join('');
+ for(const s of st){const nr=s.nr;if(nr[0]==1||nr[1]==1||nr[2]==1)g+=stick(s,[0,0,0])}
+ g+=hl;
+ if(o.labels)g+=[['Up (U)',[0,1,0]],['Front (F)',[0,0,1]],['Right (R)',[1,0,0]]].map(([t,q])=>{const[x,y]=P(q);return `<text x="${x.toFixed(2)}" y="${(y+.12).toFixed(2)}" text-anchor="middle" font-size=".3" font-weight="800" font-family="Nunito,sans-serif" fill="#151922" stroke="#fff" stroke-width=".1" paint-order="stroke">${t}</text>`}).join('');
+ if(o.ring)for(const rg of (Array.isArray(o.ring[0])?o.ring:[o.ring])){const[x,y]=P(rg.map(v=>v/n));g+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(1.1/n+.08).toFixed(2)}" fill="none" stroke="#fff" stroke-width=".2"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(1.1/n+.08).toFixed(2)}" fill="none" stroke="#d7192f" stroke-width=".11"/>`}
+ if(o.arrow)g+=arrow(o.arrow,n);
+ g+=o.ghost?markSvg(o.mark,1.7,1.8):markSvg(o.mark,1.55,-1.85);
+ return `<svg class="${o.cls||''}" viewBox="${o.ghost==2?'-3.45 -3.05 6.9 6.55':o.ghost?'-3.1 -3.05 6.2 5.5':'-2.15 -2.4 4.3 4.75'}" role="img" aria-label="${o.label||'Cube picture'}">${g}</svg>`}
+function top(st,n,o={}){const m=n-1,s=.3,gp=.1,cd=n%2?.42:0,off=s+gp+cd,W=n+2*off;let g=`<rect x="${off-.06}" y="${off-.06}" width="${n+.12}" height="${n+.12}" rx=".12" fill="#202226"/>`;
+ if(cd){const mid=off+n/2,rr=.15,far=cd/2;const cc=nr=>{const t=st.find(x=>x.p[1]==0&&zc(x.p)==2&&x.nr.join()==nr);return t?COL[t.c]:COL.X};
+  g+=[[mid,far,'0,0,-1'],[mid,W-far,'0,0,1'],[far,mid,'-1,0,0'],[W-far,mid,'1,0,0']].map(([x,y,nr])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rr}" fill="${cc(nr)}" stroke="#202226" stroke-width=".05"/>`).join('')}
+ const r=(x,y,w,hh,c)=>`<rect x="${(x+.05).toFixed(2)}" y="${(y+.05).toFixed(2)}" width="${(w-.1).toFixed(2)}" height="${(hh-.1).toFixed(2)}" rx=".08" fill="${c}"/>`;
+ for(const t of st){if(t.p[1]!=m)continue;const col=(t.p[0]+m)/2,row=(t.p[2]+m)/2,c=t.show?COL[t.c]:COL.X,nr=t.nr.join();
+  if(nr=='0,1,0')g+=r(off+col,off+row,1,1,c);else if(nr=='0,0,-1')g+=r(off+col,cd,1,s,c);else if(nr=='0,0,1')g+=r(off+col,off+n+gp,1,s,c);
+  else if(nr=='-1,0,0')g+=r(cd,off+row,s,1,c);else if(nr=='1,0,0')g+=r(off+n+gp,off+row,s,1,c)}
+ g+=markSvg(o.mark,W-.35,.35);
+ if(o.tw){for(const t of st){if(t.p[1]==m&&t.nr[1]==1&&Math.abs(t.p[0])==m&&Math.abs(t.p[2])==m&&t.c=='Y'){const cx=off+(t.p[0]+m)/2+.5,cy=off+(t.p[2]+m)/2+.5;g+=`<circle cx="${cx}" cy="${cy}" r=".28" fill="#00a650" stroke="#fff" stroke-width=".06"/><path d="M${cx-.13} ${cy} l.09 .1 l.17 -.18" fill="none" stroke="#fff" stroke-width=".07" stroke-linecap="round" stroke-linejoin="round"/>`}}
+  g+=`<rect x="${off+n-1}" y="${off+n-1}" width="1" height="1" rx=".1" fill="none" stroke="#d7192f" stroke-width=".1"/>`;
+  g+=`<text x="${W/2}" y="${W+.42}" text-anchor="middle" font-size=".34" font-weight="800" font-family="Nunito,sans-serif" fill="currentColor">front</text>`}
+ return `<svg class="${o.cls||'top'}" viewBox="-.05 -.05 ${W+.1} ${W+(o.tw?.55:.1)}" role="img" aria-label="Top of the cube">${g}</svg>`}
+
+const E="R U R' U'",FAL="F R U R' U' F'",SUNE="R U R' U R U2 R'",NIK="U R U' L' U R' U' L",TW="R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'";
+const RS="U R U' R' U' F' U F",LS="U' L' U L U F U' F'",TP="R U R' U' R' F R2 U' R' U' R U R' F'";
+const rep=(a,k)=>Array(k).fill(a).join(' ');
+const TW2="R' D' R D R' D' R D";
+const DIA={
+ colormap:{n:3},hold:{n:3,labels:1,ghost:2},hold2:{n:2,labels:1,ghost:2},hold3:{n:3,labels:1,ghost:2},
+ s2find:{n:2,mask:'bot',setup:inv(rep(E,3)),ring:[1,1,1]},
+ s2ok:{n:2,mask:'bot',mark:'ok',ghost:2},
+ s2bad:{n:2,mask:'bot',setup:'x2 '+TP+' x2',mark:'no',ghost:2},
+ s2fit:{n:2,setup:inv(NIK),hl:[[1,1,1]],mark:'ok',ghost:1},
+ s2fitall:{n:2,setup:inv(TW),mark:'ok',ghost:1},
+ s2tw:{n:2,setup:inv(TW),ring:[1,1,1]},
+ solved2:{n:2,mark:'ok'},
+ daisy:{n:3,mask:'cross',setup:'F2 R2 B2 L2',view:'top'},
+ crossok:{n:3,mask:'cross',mark:'ok',ghost:2},
+ s3find:{n:3,mask:'bot',setup:inv(rep(E,3)),ring:[2,2,2]},
+ s3wok:{n:3,mask:'bot',mark:'ok',ghost:2},
+ s3edge:{n:3,mask:'f2l',setup:inv(RS),ring:[0,2,2]},
+ s3mok:{n:3,mask:'f2l',mark:'ok',ghost:2},
+ ydot:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),view:'top'},
+ yl:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL),view:'top'},
+ yline:{n:3,mask:'yel',setup:inv(FAL),view:'top'},
+ ycross:{n:3,mask:'yel',setup:'',view:'top',mark:'ok'},
+ edgesok:{n:3,mask:'edg',setup:'',view:'top',mark:'ok'},
+ eadj:{n:3,mask:'edg',setup:inv(SUNE+' U'),view:'top'},
+ eopp:{n:3,mask:'edg',setup:"R U2 R' U' R U' R' U R U2 R' U' R U' R'",view:'top'},
+ s3fit:{n:3,setup:inv(NIK),hl:[[2,2,2]],mark:'ok',ghost:1},
+ s3fitall:{n:3,setup:inv(TW),mark:'ok',ghost:1},
+ s3tw:{n:3,setup:inv(TW),ring:[2,2,2]},
+ solved3:{n:3,mark:'ok'},
+ s2side:{n:2,setup:"U2 "+NIK+" U'",hl:[[1,1,1],[-1,1,1]]},
+ s2side2:{n:2,setup:"U2 "+NIK+" U' U y",hl:[[1,1,1]],mark:'ok'},
+ s2diag:{n:2,setup:"U2 "+NIK+" U' "+NIK,hl:[[1,1,1],[-1,1,-1]],ghost:1},
+ t2a:{n:2,setup:inv(TW),ring:[1,1,1]},
+ t2b:{n:2,setup:inv(TW)+' '+TW2},
+ t2c:{n:2,setup:inv(TW)+' '+TW2+' U',ring:[1,1,1]},
+ t2d:{n:2,setup:inv(TW)+' '+TW2+' U '+TW2+' '+TW2},
+ t2e:{n:2,mark:'ok'},
+ t3a:{n:3,setup:inv(TW),ring:[2,2,2]},
+ t3b:{n:3,setup:inv(TW)+' '+TW2},
+ t3c:{n:3,setup:inv(TW)+' '+TW2+' U',ring:[2,2,2]},
+ t3d:{n:3,setup:inv(TW)+' '+TW2+' U '+TW2+' '+TW2},
+ t3e:{n:3,mark:'ok'},
+};
+const PLAY={
+ elev2:{n:2,mask:'bot',setup:inv(rep(E,3)),trick:E},
+ shuf2:{n:2,setup:inv(NIK),trick:"U R U' L' | U R' U' L"},
+ twist2:{n:2,setup:inv(TW),trick:"R' D' | R D",extra:['U'],tw:1},
+ cross3:{n:3,mask:'cross',setup:inv('U F2'),trick:'U | F2',once:1},
+ elev3:{n:3,mask:'bot',setup:inv(rep(E,3)),trick:E},
+ right3:{n:3,mask:'f2l',setup:inv(RS),trick:"U R U' R' | U' F' U F",once:1},
+ left3:{n:3,mask:'f2l',setup:inv(LS),trick:"U' L' U L | U F U' F'",once:1},
+ fal3:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),trick:"F | R U R' U' | F'",extra:['y']},
+ sune3:{n:3,mask:'edg',setup:inv(SUNE+' U'),trick:"R U R' U | R U2 R'",extra:['U']},
+ shuf3:{n:3,setup:inv(NIK),trick:"U R U' L' | U R' U' L"},
+ twist3:{n:3,setup:inv(TW),trick:"R' D' | R D",extra:['U'],tw:1}};
+
+const miniCache={};
+function mini(mv,n){const k=mv+n;if(!miniCache[k])miniCache[k]=iso(solved(n),n,{arrow:mv,dim:mv,label:'Move '+mv});return miniCache[k]}
+const tile=(m,n)=>`<span class="tile">${mini(m,n)}${m}</span>`;
+function tiles(trick,n){return trick.split('|').map(g=>`<span class="grp">${g.trim().split(/\s+/).map(m=>tile(m,n)).join('')}</span>`).join('')}
+
+document.querySelectorAll('[data-d]').forEach(el=>{const d=DIA[el.dataset.d];const st=build(d.n,d.mask,d.setup);el.innerHTML=d.view=='top'?top(st,d.n,{cls:'',mark:d.mark}):iso(st,d.n,{labels:d.labels,ring:d.ring,mark:d.mark,hl:d.hl,ghost:d.ghost})});
+document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=tiles(el.dataset.t,+el.dataset.n)});
+
+const MOVES=[['R','Right side turns up, away from you'],["R'",'Right side turns down, toward you'],['L','Left side turns down, toward you'],["L'",'Left side turns up, away from you'],['U','Top turns to the left'],["U'",'Top turns to the right'],['D','Bottom turns to the right'],["D'",'Bottom turns to the left'],['F','Front turns like a steering wheel, to the right'],["F'",'Front turns to the left'],['U2','Top turns twice (either way)'],['y','Turn the whole cube so the right side comes to the front']];
+document.getElementById('moveList').innerHTML=MOVES.map(([m,t])=>`<div class="mv">${iso(solved(3),3,{arrow:m,dim:m,label:'Move '+m})}<b>${m}</b><span>${t}</span></div>`).join('');
+
+const XL={U:'Turn top (U)',y:'Turn whole cube (y)'};
+document.querySelectorAll('[data-p]').forEach(el=>{
+ const d=PLAY[el.dataset.p],n=d.n,mv=d.trick.replace(/\|/g,' ').trim().split(/\s+/),showTop=el.dataset.top=='1';
+ const start=build(n,d.mask,d.setup);let st=start,i=0,round=1,hist=[];
+ el.innerHTML=`<div class="stage"></div><div class="tiles">${tiles(d.trick,n)}</div><div class="ctl"><button class="main" data-a="next">Next move</button>${(d.extra||[]).map(x=>`<button data-a="x" data-m="${x}">${XL[x]}</button>`).join('')}<button data-a="back">Back</button><button data-a="reset">Start over</button></div><p class="status" aria-live="polite"></p>`;
+ const stage=el.querySelector('.stage'),status=el.querySelector('.status'),tl=[...el.querySelectorAll('.tile')],nb=el.querySelector('[data-a=next]');
+ const draw=()=>{const nx=i<mv.length?mv[i]:(d.once?null:mv[0]);
+  stage.innerHTML=iso(st,n,{arrow:nx,cls:'big',label:'Cube now',ring:d.tw?[n-1,n-1,n-1]:null})+(showTop?top(st,n,{tw:d.tw}):'');
+  tl.forEach((t,j)=>{t.classList.toggle('done',j<i);t.classList.toggle('now',j==i)});
+  const end=i==mv.length;nb.textContent=end?(d.once?'Done':'Do it again'):'Next move';nb.disabled=end&&!!d.once;
+  status.textContent=i==0?(round>1?`Round ${round}: tap Next move.`:'Tap Next move to start.'):end?(d.once?'Done! Compare with the picture.':`Trick done${round>1?' '+round+' times':''}. Look at the cube. Need it again?`):`Move ${i} of ${mv.length} done.`;
+  if(d.tw){const m=n-1,up=st.filter(t=>t.nr[1]==1&&t.p[1]==m&&Math.abs(t.p[0])==m&&Math.abs(t.p[2])==m);
+   const fr=up.find(t=>t.p[0]==m&&t.p[2]==m).c=='Y',all=up.every(t=>t.c=='Y'),idle=i==0||end;
+   const solvedNow=FACES.every(([nv])=>new Set(st.filter(t=>t.nr.join()==nv.join()).map(t=>t.c)).size==1);
+   const xb=el.querySelector('[data-a=x]');xb.disabled=!(idle&&fr);nb.disabled=idle&&fr;
+   if(solvedNow){status.textContent='Solved! You did it.';nb.disabled=true;xb.disabled=true}
+   else if(idle&&all)status.textContent='All the yellow is on top! Tap Turn top until the sides line up.';
+   else if(idle&&fr)status.textContent='This corner is done (green check). Tap Turn top to bring the next twisted corner into the red ring.';
+   else if(idle&&i==mv.length)status.textContent=`Twister done ${round} time${round>1?'s':''}. Yellow not on top yet, so do it again.`}};
+ el.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a=='next'){if(i==mv.length){if(d.once)return;i=0;round++}hist.push([st,i,round]);st=turn(st,mv[i],n);i++}
+  else if(a=='x'){hist.push([st,i,round]);st=turn(st,b.dataset.m,n);i=0;round=1}
+  else if(a=='back'){const h=hist.pop();if(h)[st,i,round]=h}
+  else{st=start;i=0;round=1;hist=[]}
+  draw()});
+ draw()});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(x=>x.open=true));
+
+/* hero */
+{const a=iso(build(3,'all',"R U R' F2 U' L"),3),b=iso(build(2,'all',"R U' F"),2);
+ const inner=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+ document.getElementById('heroArt').innerHTML=`<ellipse cx="270" cy="408" rx="170" ry="22" fill="#151922" opacity=".16"/><ellipse cx="520" cy="410" rx="95" ry="14" fill="#151922" opacity=".16"/><g transform="translate(270 215) scale(92)">${inner(a)}</g><g transform="translate(520 318) scale(52) rotate(-8)">${inner(b)}</g>`}
+
+/* progress store */
+const K='cube-quest-v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S.q=S.q||{};S.best=S.best||{};S.date=S.date||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const Q={moves:['Moves',[['m1','I can do every move when I read its letter'],['m2','I did the Elevator 6 times and the cube came back solved']]],
+ two:['2x2',[['t1','Step 1: I made the white layer'],['t2','Step 2: I put the yellow corners in their spots'],['t3','Step 3: I twisted the yellow corners'],['t4','I solved the whole 2x2 with the guide'],['t5','I solved it without looking at the guide'],['t6','I solved it 3 times in a row'],['t7','I solved it in under 2 minutes'],['t8','I solved it in under 1 minute']]],
+ three:['3x3',[['h1','Step 1: daisy and white cross'],['h2','Step 2: white layer'],['h3','Step 3: middle layer'],['h4','Step 4: yellow cross'],['h5','Step 5: yellow edges'],['h6','Step 6: yellow corners in their spots'],['h7','Step 7: twist the yellow corners'],['h8','I solved the whole 3x3 with the guide'],['h9','I solved it without looking at the guide'],['h10','I solved it 3 times in a row'],['h11','I solved it in under 5 minutes'],['h12','I solved it in under 3 minutes']]]};
+const UNLOCK={two:'t5',three:'h9'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+function bars(){for(const b of document.querySelectorAll('[data-bar]')){const l=Q[b.dataset.bar][1];b.style.width=Math.round(100*l.filter(([id])=>S.q[id]).length/l.length)+'%'}}
+const qEl=document.getElementById('quests');
+qEl.innerHTML=Object.entries(Q).map(([k,[t,l]])=>`<div class="qcol"><h3>${t}</h3><div class="bar" style="margin-bottom:8px"><i data-bar="${k}"></i></div>${l.map(([id,txt])=>`<label><input type="checkbox" id="q-${id}" data-q="${id}" data-c="${k}"><span>${txt}</span></label>`).join('')}</div>`).join('');
+qEl.querySelectorAll('input').forEach(c=>{c.checked=!!S.q[c.dataset.q];c.addEventListener('change',()=>{S.q[c.dataset.q]=c.checked;const k=c.dataset.c;if(UNLOCK[k]==c.dataset.q){if(c.checked&&!S.date[k])S.date[k]=today();if(!c.checked)delete S.date[k]}save();bars();certs()})});
+const nm=document.getElementById('kidName');nm.value=S.name||'';nm.addEventListener('input',()=>{S.name=nm.value;save();certs()});
+function certs(){document.getElementById('certs').innerHTML=['two','three'].map(k=>{const on=!!S.q[UNLOCK[k]];return `<div class="cert"><h3>Certificate of Cube Mastery</h3><p style="margin:12px auto 0">This certifies that</p><div class="nm">${esc(S.name||'')}</div><p style="margin:0 auto">can solve the <b>${Q[k][0]} cube</b> all by themselves.</p><p style="margin:10px auto 0">${on?'Date: '+esc(S.date[k]||today()):'<span class="lock">Unlocks when you tick "I solved it without looking at the guide".</span><br>Date: ______________'}</p><div class="dots">${['Y','W','G','B','O','R'].map(c=>`<i style="background:${COL[c]};border:1px solid #9aa"></i>`).join('')}</div></div>`}).join('')}
+bars();certs();
+
+/* stopwatch */
+const tShow=document.getElementById('tShow'),tGo=document.getElementById('tGo'),tCube=document.getElementById('tCube'),tBest=document.getElementById('tBest');
+let t0=0,run=false,raf=0,last=0;
+const fmt=ms=>{const s=ms/1000;return s>=60?Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0'):s.toFixed(2)};
+const showBest=()=>{const b=S.best[tCube.value];tBest.textContent=b?'Best '+tCube.options[tCube.selectedIndex].text+' time: '+fmt(b):'Best: none yet'};
+const tick=()=>{last=performance.now()-t0;tShow.textContent=fmt(last);raf=requestAnimationFrame(tick)};
+function toggle(){if(!run){t0=performance.now();run=true;tGo.textContent='Stop';tick()}else{run=false;cancelAnimationFrame(raf);tGo.textContent='Start';const c=tCube.value;if(!S.best[c]||last<S.best[c]){S.best[c]=Math.round(last);save();tBest.textContent='New best time! '+fmt(last)}else showBest()}}
+tGo.addEventListener('click',toggle);
+document.getElementById('tReset').addEventListener('click',()=>{if(run)return;tShow.textContent='0.00'});
+tCube.addEventListener('change',showBest);showBest();
+document.addEventListener('keydown',e=>{if(e.code=='Space'&&location.hash=='#levels'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
+
+/* routing */
+const views=[...document.querySelectorAll('section.view')];
+function route(){const id=location.hash.slice(1);const v=views.find(s=>s.id==id)?id:'home';views.forEach(s=>s.classList.toggle('show',s.id==v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(id&&views.some(s=>s.id==id))window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+if(/github\.io$/.test(location.hostname)&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
