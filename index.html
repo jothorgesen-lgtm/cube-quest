@@ -210,6 +210,8 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
 .watchbox h4{margin:0 0 6px;font:600 22px Fredoka,sans-serif}
 .lvl{display:inline-block;background:var(--yel);color:#151922;font-weight:800;border-radius:99px;padding:2px 12px;font-size:15px;margin-bottom:8px}
 .sheet .cc .watch{display:none}
+/* phones: long tricks wrap instead of running off the screen */
+@media screen and (max-width:600px){.grp{flex-wrap:nowrap;max-width:100%;gap:4px}.tk{max-width:100%}.tk .tiles{max-width:100%}.tile,.crow .tile{width:52px;font-size:16px;border-radius:10px}.grp .tile{flex:0 1 52px;min-width:0}.tile svg,.crow .tile svg{width:100%;max-width:42px;height:auto;aspect-ratio:56/62}}
 .sheet h4.sub{font-size:15px;margin:6px 0 0}
 .sheet .sb:has(.cases2){break-inside:auto}
 .sheet .sb h3,.sheet h4.sub{break-after:avoid}
