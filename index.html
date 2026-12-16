@@ -150,37 +150,53 @@ button:disabled{opacity:.45;cursor:default}
 .sheet .mv{background:#f1f4fa;padding:6px}.sheet .mv b{font-size:22px}.sheet .mv span{font-size:11px;color:#4a5263}
 .sheet .mv svg{max-width:100px}
 @media(max-width:600px){.sheet{padding:16px}.sheet .fx{grid-template-columns:1fr}.sheet .moves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crow{background:var(--soft);border-radius:18px;padding:12px 14px;margin:10px 0}
+.cr{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cf{margin:0;text-align:center;font-weight:800;font-size:14px;color:var(--mut)}
+.cf svg{width:150px;height:auto;display:block}
+.cf svg[viewBox^="-3"]{width:190px}
+.ar{font:600 34px Fredoka,sans-serif;color:var(--red)}
+.tk{display:flex;flex-direction:column;gap:4px;flex:0 1 auto;min-width:0}
+.tk .tiles{flex-wrap:wrap;max-width:430px}
+.tile,.grp{flex:none}
+@media(min-width:700px){.cr{flex-wrap:nowrap}.cf{flex:none}.ar{flex:none}}
+.tk>b{font:600 20px Fredoka,sans-serif}
+.tk .tiles{margin:0}
+.crow .tile{width:62px}.crow .tile svg{width:50px;height:56px}
+.times{font-weight:800;color:var(--red);font-size:15px}
+.rc{margin:8px 0 0;font-size:17px}
+.notes{margin:8px 0 0;color:var(--mut)}
+details.try{margin-top:10px}
+@media(max-width:560px){.ar{transform:rotate(90deg);width:100%;text-align:center;line-height:.8}.cr{justify-content:center}}
+.sheet .crow{background:#f1f4fa;padding:6px 8px;margin:5px 0;break-inside:avoid}
+.sheet .cr{flex-wrap:nowrap}.sheet .cf{flex:none}.sheet .cf svg{width:92px}.sheet .cf svg[viewBox^="-3"]{width:120px}
+.sheet .cf{font-size:10px}
+.sheet .ar{font-size:22px}
+.sheet .tk>b{font-size:13px}
+.sheet .crow .tile{width:40px;font-size:12px}.sheet .crow .tile svg{width:32px;height:36px}
+.sheet .times{font-size:11px}
+.sheet .rc{font-size:12px;margin:3px 0 0}
+.sheet .notes{font-size:11px;margin:2px 0 0}
+.sheet .goal{font-size:12px;padding:2px 8px}
+.sheet .step{padding:6px 0;grid-template-columns:38px minmax(0,1fr);gap:0 8px;break-inside:auto}
+.sheet .step h3{font-size:17px;margin:0 0 3px}
+.sheet .tk .tiles{max-width:none;flex-wrap:nowrap}
+.sheet .cr{gap:6px}
+.sheet .crow .rc{margin:2px 0 0}
 h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
-.cases2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:10px 0}
-.cc{background:var(--soft);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
-.cc .cpic svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto;color:var(--ink)}
-.cc .cpic svg[viewBox^="-3"]{max-width:240px}
-.cc>b{font:600 21px Fredoka,sans-serif}
-.cc>small{color:var(--mut);font-size:15px;line-height:1.3}
-.cc .tiles{justify-content:center;gap:4px;margin:4px 0}
-.cc .grp{gap:3px;padding:3px}
-.cc .tile{width:50px;font-size:15px;border-radius:10px}.cc .tile svg{width:40px;height:44px}
-.cc .watch{margin-top:auto;min-height:38px;padding:4px 14px}
-@media(max-width:600px){.cases2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cc{padding:8px 4px}.cc>b{font-size:18px}.cc>small{font-size:13px}.cc .tile{width:38px;font-size:12px;padding:2px 1px 1px}.cc .tile svg{width:30px;height:34px}.cc .grp{gap:2px;padding:2px}}
+.cases2{margin:6px 0}
+.cc .watch{align-self:flex-start;min-height:36px;padding:3px 14px;margin-top:4px}
+.cc .rc{font-size:16px;color:var(--mut)}
 .cc.sel{outline:3px solid var(--red)}
 .cc.skip{background:light-dark(#e6f6ec,#123222)}
 .watchbox{background:var(--soft);border:3px solid var(--blue);border-radius:18px;padding:12px;margin:12px 0}
 .watchbox:empty{display:none}
 .watchbox h4{margin:0 0 6px;font:600 22px Fredoka,sans-serif}
 .lvl{display:inline-block;background:var(--yel);color:#151922;font-weight:800;border-radius:99px;padding:2px 12px;font-size:15px;margin-bottom:8px}
-.sheet .cases2{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0}
-.sheet .cc{background:#f1f4fa;padding:5px;border-radius:10px;gap:1px;break-inside:avoid}
-.sheet .cc .cpic svg{max-width:62px;color:#151922}
-.sheet .cc .cpic svg[viewBox^="-3"]{max-width:120px}
-.sheet .cc>b{font-size:14px}.sheet .cc>small{font-size:10.5px;color:#4a5263}
-.sheet .cc .tile{width:25px;font-size:9px;padding:1px 0 0;border-radius:5px;border-width:1px}.sheet .cc .tile svg{width:20px;height:22px}
-.sheet .cc .grp{padding:2px;gap:2px;border-radius:7px}
 .sheet .cc .watch{display:none}
 .sheet h4.sub{font-size:15px;margin:6px 0 0}
 .sheet .sb:has(.cases2){break-inside:auto}
-.sheet .cases2{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sheet .sb h3,.sheet h4.sub{break-after:avoid}
-@media(max-width:600px){.sheet .cases2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{
  body>*:not(#paper){display:none!important}
  #paper{display:block!important}
@@ -267,131 +283,17 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
 
 <section class="view" id="cube-2"><div class="band"><div class="wrap">
  <h2>Solve the 2x2</h2>
- <p class="lead">3 steps. Follow the pictures from left to right. Tap <b>Next move</b> to watch each trick, one turn at a time.</p>
+ <p class="lead">3 steps. Read each row left to right: start, do the trick, finish.</p>
  <div class="rule"><div data-d="hold2"></div><p><b>Always hold it like this:</b> white on the bottom, yellow on top.</p></div>
  <div class="plan"><h3>The plan</h3><p><b>Method:</b> layer by layer. First the white layer on the bottom. Then move the top corners to their spots. Then twist them so yellow is on top.</p><div class="pg"><div class="pc"><div data-d="s2ok"></div><b>1. White layer</b><span>White on the bottom, and each side's bottom row matches.</span></div><div class="pc"><div data-d="s2fitall"></div><b>2. Corners to their spots</b><span>Each top corner sits in its own spot. Some are still twisted.</span></div><div class="pc"><div data-d="solved2"></div><b>3. Twist corners</b><span>Twist each corner until yellow is on top. Solved!</span></div></div></div>
-
- <article class="step"><div class="num">1</div><div class="body">
-  <h3>White on the bottom</h3><p class="goal"><b>Goal:</b> Make the bottom white, with each side's bottom row one color.</p>
-  <p class="first">Start: put any one white corner on the bottom, white facing down. Then add the other three, one at a time.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="s2find"></div><figcaption><b>1. Find</b> a white corner on top. Turn the top until it's right here, over an empty spot.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="elev2"></div><figcaption><b>2. Elevator.</b> Do it again and again until the white sticker is on the bottom.</figcaption></figure>
-   <figure class="panel"><div data-d="s2ok"></div><figcaption><b>3. Check.</b> Each side's bottom row is one color.</figcaption></figure>
-   <figure class="panel bad"><div data-d="s2bad"></div><figcaption><b>Colors don't match?</b> Hold that corner at the bottom-front-right. Do the Elevator once to pop it out, then try a different spot.</figcaption></figure>
-  </div>
- </div></article>
-
- <article class="step"><div class="num">2</div><div class="body">
-  <h3>Move the top corners to their spots</h3><p class="goal"><b>Goal:</b> Get every top corner into its own spot. Don't worry if they're twisted.</p>
-  <p class="first">A corner <b>fits</b> when its colors match the colors under it. Twisted is OK. Turn the top all the way around once and look for one of these. The flat sides drawn around the cube show the sides you can't see.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="s2fit"></div><figcaption><b>A. Exactly 1 fits.</b> Hold it here, at the front-right. Do the Corner Shuffle. Not done? Do it once more without turning anything. (See 2 fit side by side? Keep turning the top. You'll find a turn where just 1 fits.)</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="shuf2"></div><figcaption><b>Corner Shuffle.</b> The front-right corner stays put. The other three move around.</figcaption></figure>
-   <figure class="panel"><div data-d="s2diag"></div><figcaption><b>B. 2 fit across from each other</b> (outlined), and you can't get just 1? Hold one of them at the front-right like this and Shuffle once. Then turn the top until exactly 1 fits, and Shuffle once more. Done!</figcaption></figure>
-  </div>
- </div></article>
-
- <article class="step"><div class="num">3</div><div class="body">
-  <h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> Twist each corner until all the yellow is on top. Solved!</p>
-  <p class="first">Never turn the whole cube in this step. Only the top turns between corners.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="t2a"></div><figcaption><b>1. Hold</b> a corner whose yellow is <b>not</b> on top, here at the front-right.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="twist2" data-top="1"></div><figcaption><b>Twister: down, down, up, up.</b> Right side down, bottom down, right side up, bottom up. Repeat until the corner in the red ring has yellow on top (2 or 4 times). <b>Always finish all 4 moves</b>, even if yellow pops up in the middle. A green check means that corner is done. Then tap <b>Turn top</b> to bring the next one into the ring.</figcaption></figure>
-   <figure class="panel"><div data-d="t2b"></div><figcaption><b>2. Yellow is up!</b> The bottom looks broken. That's normal. Keep going.</figcaption></figure>
-   <figure class="panel"><div data-d="t2c"></div><figcaption><b>3. Finish the last "up, up" first.</b> Then turn only the top until the next twisted corner is at the front-right. Twister again until its yellow is up.</figcaption></figure>
-   <figure class="panel"><div data-d="t2d"></div><figcaption><b>4. All yellow is on top.</b> The bottom fixed itself!</figcaption></figure>
-   <figure class="panel"><div data-d="t2e"></div><figcaption><b>5. Turn the top</b> until the sides line up. Solved!</figcaption></figure>
-  </div>
- </div></article>
+ <article class="step"><div class="num">1</div><div class="body"><h3>White layer</h3><p class="goal"><b>Goal:</b> White on the bottom, and each side's bottom row is one color.</p><div class="crow" data-r="w2"><p class="rc">Put a white corner here, over an empty spot. Repeat the Elevator until white is on the bottom.</p></div><ul class="notes"><li>Start with any one white corner on the bottom, white facing down.</li><li>A side's bottom row doesn't match? Hold that corner here, do the Elevator once to pop it out, and try another spot.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="elev2"></div></details></div></article><article class="step"><div class="num">2</div><div class="body"><h3>Top corners to their spots</h3><p class="goal"><b>Goal:</b> Every top corner in its own spot. Twisted is OK.</p><div class="crow" data-r="a2"><p class="rc"><b>Exactly 1 fits</b> (its colors match the colors under it). Hold it here. Shuffle. Not done? Shuffle once more.</p></div><div class="crow" data-r="b2"><p class="rc"><b>2 fit across from each other.</b> Hold one here. Shuffle once. Now exactly 1 fits, so do the row above.</p></div><ul class="notes"><li>2 fit side by side? Keep turning the top until exactly 1 fits.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="shuf2"></div></details></div></article><article class="step"><div class="num">3</div><div class="body"><h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> All the yellow on top. Solved!</p><div class="crow" data-r="t2a"><p class="rc">Twisted corner here. Twister until its yellow is on top (2 or 4 times). Always finish all 4 moves.</p></div><div class="crow" data-r="t2b"><p class="rc">Turn <b>only the top</b> to bring the next twisted corner here.</p></div><div class="crow" data-r="t2c"><p class="rc">Twister again until its yellow is on top. The bottom fixes itself!</p></div><div class="crow" data-r="t2d"><p class="rc">Turn the top to line it up. Solved!</p></div><ul class="notes"><li>Never turn the whole cube during this step.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="twist2" data-top="1"></div></details></div></article>
 </div></div></section>
-
 <section class="view" id="cube-3"><div class="band"><div class="wrap">
  <h2>Solve the 3x3</h2>
- <p class="lead">7 steps. Steps 2, 6 and 7 are the same tricks as the 2x2. The middle piece of each side is the <b>center</b>. Centers never move, so they show you each side's color.</p>
+ <p class="lead">7 steps. Steps 2, 6 and 7 are the same tricks as the 2x2. Centers never move, so they show each side's color.</p>
  <div class="rule"><div data-d="hold3"></div><p><b>Always hold it like this:</b> yellow center on top, white center on the bottom.</p></div>
  <div class="plan"><h3>The plan</h3><p><b>Method:</b> the classic beginner method, layer by layer. Bottom layer (white), then the middle layer, then the top (yellow) in four small steps: cross, edges, corner spots, corner twists.</p><div class="pg"><div class="pc"><div data-d="crossok"></div><b>1. White cross</b><span>A white cross on the bottom, with edges matching the centers.</span></div><div class="pc"><div data-d="s3wok"></div><b>2. White corners</b><span>The whole bottom layer is done.</span></div><div class="pc"><div data-d="s3mok"></div><b>3. Middle layer</b><span>The bottom two layers are done.</span></div><div class="pc"><div data-d="ycross"></div><b>4. Yellow cross</b><span>A yellow cross on top. Corners don't matter yet.</span></div><div class="pc"><div data-d="edgesok"></div><b>5. Yellow edges</b><span>The cross edges match the centers on the sides.</span></div><div class="pc"><div data-d="s3fitall"></div><b>6. Corners to spots</b><span>Each top corner sits in its own spot, maybe twisted.</span></div><div class="pc"><div data-d="solved3"></div><b>7. Twist corners</b><span>Twist each corner until yellow is on top. Solved!</span></div></div></div>
-
- <article class="step"><div class="num">1</div><div class="body">
-  <h3>Daisy, then white cross</h3><p class="goal"><b>Goal:</b> A white cross on the bottom, each edge matching the center next to it.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="daisy"></div><figcaption><b>1. Make a daisy.</b> Put the 4 white edges around the yellow center, white facing up.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="cross3"></div><figcaption><b>2. Match and flip.</b> Turn the top until a petal's other color is over its matching center. Turn that side twice. Do all 4 petals.</figcaption></figure>
-   <figure class="panel"><div data-d="crossok"></div><figcaption><b>3. Check</b> the bottom: a white cross. Each edge matches the center next to it.</figcaption></figure>
-  </div>
-  <details><summary>Help making the daisy</summary><ul>
-   <li>White edge in the middle layer? Turn its side so it goes up to the top.</li>
-   <li>A petal is already in that spot? Turn the top first to make room.</li>
-   <li>White edge on the bottom? Turn its side twice.</li>
-   <li>White edge on top but white facing sideways? Turn its side once, then bring it up.</li>
-  </ul></details>
- </div></article>
-
- <article class="step"><div class="num">2</div><div class="body">
-  <h3>White corners</h3><p class="goal"><b>Goal:</b> Finish the whole white bottom layer.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="s3find"></div><figcaption><b>1. Find</b> a white corner on top. Turn the top until it's between the two centers with its colors. Hold it here.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="elev3"></div><figcaption><b>2. Elevator</b> again and again until white is on the bottom.</figcaption></figure>
-   <figure class="panel"><div data-d="s3wok"></div><figcaption><b>3. Check.</b> Bottom all white. Each side's bottom row matches its center.</figcaption></figure>
-  </div>
-  <details><summary>A white corner is stuck on the bottom</summary><p>Hold it at the bottom-front-right and do the Elevator once. It pops up to the top. Now use it like any other corner.</p></details>
- </div></article>
-
- <article class="step"><div class="num">3</div><div class="body">
-  <h3>Middle layer</h3><p class="goal"><b>Goal:</b> Fill in the 4 middle edges so the bottom two layers are done.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="s3edge"></div><figcaption><b>1. Find</b> a top edge with <b>no yellow</b>. Turn the top until its front color matches the center under it.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="right3"></div><figcaption><b>2a. Top color matches the right center?</b> Right Swing.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="left3"></div><figcaption><b>2b. Top color matches the left center?</b> Left Swing.</figcaption></figure>
-   <figure class="panel"><div data-d="s3mok"></div><figcaption><b>3. Check.</b> Two full rows on every side.</figcaption></figure>
-  </div>
-  <details><summary>An edge is stuck in the middle layer</summary><p>Hold it at the front-right and do the Right Swing once. It pops up to the top. Now use it like any other edge.</p></details>
- </div></article>
-
- <article class="step"><div class="num">4</div><div class="body">
-  <h3>Yellow cross</h3><p class="goal"><b>Goal:</b> Make a yellow cross on top.</p>
-  <p class="first">Only look at the yellow edges. Ignore the corners.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="ydot"></div><figcaption><b>Dot:</b> any way</figcaption></figure>
-   <figure class="panel"><div data-d="yl"></div><figcaption><b>L:</b> hold it exactly like this</figcaption></figure>
-   <figure class="panel"><div data-d="yline"></div><figcaption><b>Line:</b> hold it sideways</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="fal3" data-top="1"></div><figcaption><b>Cross Maker.</b> Look at the shape again and repeat until you get the cross.</figcaption></figure>
-   <figure class="panel"><div data-d="ycross"></div><figcaption><b>Done!</b> A yellow cross.</figcaption></figure>
-  </div>
- </div></article>
-
- <article class="step"><div class="num">5</div><div class="body">
-  <h3>Line up the yellow edges</h3><p class="goal"><b>Goal:</b> Turn the cross edges so each one matches the center below it.</p>
-  <p class="first">Turn the top until 2 edges match the centers under them. The dots show the centers.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="eadj"></div><figcaption><b>Side by side:</b> hold them at the back and right, like this.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="sune3" data-top="1"></div><figcaption><b>Edge Swapper,</b> then tap <b>Turn top</b> once. All 4 match!</figcaption></figure>
-   <figure class="panel"><div data-d="eopp"></div><figcaption><b>Across from each other?</b> Do the Edge Swapper once. Then look again.</figcaption></figure>
-  </div>
- </div></article>
-
- <article class="step"><div class="num">6</div><div class="body">
-  <h3>Move the top corners to their spots</h3><p class="goal"><b>Goal:</b> Get every top corner into its own spot. Twisted is OK.</p>
-  <p class="first">Like the 2x2, but <b>don't turn the top</b>. A corner fits when its colors match the 3 centers around it. Twisted is OK.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="s3fit"></div><figcaption><b>1. Hold</b> a corner that fits right here. None fit? Do the Shuffle once anywhere first.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="shuf3"></div><figcaption><b>2. Corner Shuffle.</b> Check. Not all fit? Do it once more.</figcaption></figure>
-   <figure class="panel"><div data-d="s3fitall"></div><figcaption><b>3. All 4 fit.</b> Some are twisted. That's next!</figcaption></figure>
-  </div>
- </div></article>
-
- <article class="step"><div class="num">7</div><div class="body">
-  <h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> Twist each corner until all the yellow is on top. Solved!</p>
-  <p class="first">Never turn the whole cube in this step. Only the top turns between corners.</p>
-  <div class="strip">
-   <figure class="panel"><div data-d="t3a"></div><figcaption><b>1. Hold</b> a corner whose yellow is <b>not</b> on top, here at the front-right.</figcaption></figure>
-   <figure class="panel wide"><div class="player" data-p="twist3" data-top="1"></div><figcaption><b>Twister: down, down, up, up.</b> Right side down, bottom down, right side up, bottom up. Repeat until the corner in the red ring has yellow on top (2 or 4 times). <b>Always finish all 4 moves</b>, even if yellow pops up in the middle. A green check means that corner is done. Then tap <b>Turn top</b> to bring the next one into the ring.</figcaption></figure>
-   <figure class="panel"><div data-d="t3b"></div><figcaption><b>2. Yellow is up!</b> The bottom looks broken. That's normal. Keep going.</figcaption></figure>
-   <figure class="panel"><div data-d="t3c"></div><figcaption><b>3. Finish the last "up, up" first.</b> Then turn only the top until the next twisted corner is at the front-right. Twister again until its yellow is up.</figcaption></figure>
-   <figure class="panel"><div data-d="t3d"></div><figcaption><b>4. All yellow is on top.</b> The bottom fixed itself!</figcaption></figure>
-   <figure class="panel"><div data-d="t3e"></div><figcaption><b>5. Turn the top</b> until the sides line up. Solved!</figcaption></figure>
-  </div>
- </div></article>
+ <article class="step"><div class="num">1</div><div class="body"><h3>Daisy, then white cross</h3><p class="goal"><b>Goal:</b> A white cross on the bottom, each edge matching its center.</p><div class="crow" data-r="d3"><p class="rc">Make a daisy: the 4 white edges around the yellow center, white facing up.</p></div><div class="crow" data-r="c3"><p class="rc">Turn the top until a petal's other color is over its center. Turn that side twice. Do all 4.</p></div><details class="try"><summary>Try it move by move</summary><div class="player" data-p="cross3"></div></details></div></article><article class="step"><div class="num">2</div><div class="body"><h3>White corners</h3><p class="goal"><b>Goal:</b> The whole white layer done.</p><div class="crow" data-r="w3"><p class="rc">White corner between its two color centers, held here. Repeat the Elevator until white is on the bottom.</p></div><ul class="notes"><li>A white corner stuck on the bottom? Hold it at the bottom-front-right and do the Elevator once to pop it up.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="elev3"></div></details></div></article><article class="step"><div class="num">3</div><div class="body"><h3>Middle layer</h3><p class="goal"><b>Goal:</b> The bottom two layers done.</p><div class="crow" data-r="r3"><p class="rc">Top color matches the <b>right</b> center: Right Swing.</p></div><div class="crow" data-r="l3"><p class="rc">Top color matches the <b>left</b> center: Left Swing.</p></div><ul class="notes"><li>First find a top edge with no yellow, and turn the top until its front color matches the center below it.</li><li>Edge stuck in the middle? Right Swing once to pop it out.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="right3"></div></details></div></article><article class="step"><div class="num">4</div><div class="body"><h3>Yellow cross</h3><p class="goal"><b>Goal:</b> A yellow cross on top. Ignore the corners.</p><div class="crow" data-r="y1"><p class="rc"><b>Dot:</b> Cross Maker from any side. You get an L, so do the L row next.</p></div><div class="crow" data-r="y2"><p class="rc"><b>L:</b> hold it at the back-left like this. Do the <b>L Fixer</b> (like the Cross Maker, but the middle is U R U' R'). Straight to the cross!</p></div><div class="crow" data-r="y3"><p class="rc"><b>Line:</b> hold it sideways. Cross Maker gives the cross!</p></div><details class="try"><summary>Try it move by move</summary><div class="player" data-p="fal3" data-top="1"></div></details></div></article><article class="step"><div class="num">5</div><div class="body"><h3>Yellow edges</h3><p class="goal"><b>Goal:</b> Each cross edge matches the center below it.</p><div class="crow" data-r="e1"><p class="rc"><b>2 side by side match:</b> hold them at the back and right. Edge Swapper, then turn the top once.</p></div><div class="crow" data-r="e2"><p class="rc"><b>2 across match:</b> Edge Swapper once, then turn the top and look again.</p></div><ul class="notes"><li>The dots show the centers.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="sune3" data-top="1"></div></details></div></article><article class="step"><div class="num">6</div><div class="body"><h3>Top corners to their spots</h3><p class="goal"><b>Goal:</b> Every top corner in its own spot. Twisted is OK.</p><div class="crow" data-r="s3"><p class="rc">Hold a corner that fits here (its colors match the 3 centers around it). Shuffle. Once more if needed.</p></div><ul class="notes"><li>Don't turn the top in this step. No corner fits? Shuffle once from anywhere first.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="shuf3"></div></details></div></article><article class="step"><div class="num">7</div><div class="body"><h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> All the yellow on top. Solved!</p><div class="crow" data-r="t3a"><p class="rc">Twisted corner here. Twister until its yellow is on top. Always finish all 4 moves.</p></div><div class="crow" data-r="t3b"><p class="rc">Turn <b>only the top</b> to bring the next twisted corner here.</p></div><div class="crow" data-r="t3c"><p class="rc">Twister again until its yellow is on top. The bottom fixes itself!</p></div><div class="crow" data-r="t3d"><p class="rc">Turn the top to line it up. Solved!</p></div><ul class="notes"><li>Never turn the whole cube during this step.</li></ul><details class="try"><summary>Try it move by move</summary><div class="player" data-p="twist3" data-top="1"></div></details></div></article>
 </div></div></section>
 <section class="view" id="next"><div class="band"><div class="wrap">
  <span class="lvl">Level 2</span>
@@ -502,16 +404,16 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
  <p class="noprint lead">Printable solution sheets. Use your browser's Print (Cmd+P on a Mac, Share then Print on iPad). Only these sheets print.</p>
  <div class="sheet"><h2>Faces and turns</h2>
 <div class="fx"><div class="hold" data-d="hold"></div><ul class="rules"><li>A letter = turn that face <b>clockwise</b>, as if you're looking straight at it.</li><li><b>'</b> (prime) = turn it the other way.</li><li><b>2</b> = turn it twice.</li><li>Hold <b>yellow on top</b>, <b>white on the bottom</b>.</li></ul></div>
-<div class="moves" id="moveList2"></div></div><div class="sheet"><h2>2x2 solution</h2><div class="sb"><div class="num">1</div><div><h3>White layer</h3><div class="pics"><figure><div data-d="s2find"></div><figcaption>Corner here</figcaption></figure><figure><div data-d="s2ok"></div><figcaption>Done right</figcaption></figure><figure><div data-d="s2bad"></div><figcaption>Wrong: pop it out</figcaption></figure></div><div class="trk"><b>Elevator</b> <span class="tiles" data-t="R U R' U'" data-n="2"></span></div><ul><li>Put a white corner at the top-front-right, over an empty spot.</li><li>Do the Elevator until white is on the bottom (1, 3 or 5 times).</li><li>Each side's bottom row should be one color. If not, Elevator once to pop it out and try another spot.</li></ul></div></div><div class="sb"><div class="num">2</div><div><h3>Top corners to their spots</h3><div class="pics"><figure><div data-d="s2fit"></div><figcaption>Exactly 1 fits</figcaption></figure><figure><div data-d="s2diag"></div><figcaption>2 fit across</figcaption></figure></div><div class="trk"><b>Corner Shuffle</b> <span class="tiles" data-t="U R U' L' | U R' U' L" data-n="2"></span></div><ul><li>A corner <b>fits</b> when its colors match the colors under it. Twisted is OK.</li><li><b>Exactly 1 fits:</b> hold it at the front-right, Shuffle. Not done? Shuffle once more.</li><li><b>2 fit across:</b> hold one at the front-right, Shuffle once, then do the "exactly 1" way.</li><li><b>2 side by side:</b> keep turning the top until exactly 1 fits.</li></ul></div></div><div class="sb"><div class="num">3</div><div><h3>Twist the yellow corners</h3><div class="pics"><figure><div data-d="t2a"></div><figcaption>Hold it here</figcaption></figure><figure><div data-d="t2b"></div><figcaption>Yellow up, bottom messy</figcaption></figure><figure><div data-d="t2c"></div><figcaption>Turn top to next</figcaption></figure><figure><div data-d="t2d"></div><figcaption>All yellow up</figcaption></figure><figure><div data-d="t2e"></div><figcaption>Turn top: solved</figcaption></figure></div><div class="trk"><b>Twister (down, down, up, up)</b> <span class="tiles" data-t="R' D' | R D" data-n="2"></span></div><ul><li>Twisted corner at the front-right. Twister until its yellow is on top (2 or 4 times). Always finish all 4 moves.</li><li>Turn <b>only the top</b> to bring the next twisted corner there. Never turn the whole cube.</li><li>The bottom fixes itself at the end. Turn the top to line it up.</li></ul></div></div></div><div class="sheet"><h2>3x3 solution</h2><div class="sb"><div class="num">1</div><div><h3>Daisy, then white cross</h3><div class="pics"><figure><div data-d="daisy"></div><figcaption>Daisy (top view)</figcaption></figure><figure><div data-d="crossok"></div><figcaption>White cross</figcaption></figure></div><div class="trk"><b>Match, then turn twice</b> <span class="tiles" data-t="U F2" data-n="3"></span></div><ul><li>Put the 4 white edges around the yellow center, white up.</li><li>Turn the top until a petal's other color is over its center. Turn that side twice. Do all 4.</li></ul></div></div><div class="sb"><div class="num">2</div><div><h3>White corners</h3><div class="pics"><figure><div data-d="s3find"></div><figcaption>Corner here</figcaption></figure><figure><div data-d="s3wok"></div><figcaption>Done</figcaption></figure></div><div class="trk"><b>Elevator</b> <span class="tiles" data-t="R U R' U'" data-n="3"></span></div><ul><li>Turn the top until the white corner is between its two color centers. Hold it at the front-right.</li><li>Elevator until white is on the bottom (1, 3 or 5 times). Stuck corner on the bottom? Elevator once to pop it up.</li></ul></div></div><div class="sb"><div class="num">3</div><div><h3>Middle layer</h3><div class="pics"><figure><div data-d="s3edge"></div><figcaption>Edge lined up</figcaption></figure><figure><div data-d="s3mok"></div><figcaption>Done</figcaption></figure></div><div class="trk"><b>Right Swing</b> <span class="tiles" data-t="U R U' R' | U' F' U F" data-n="3"></span></div><div class="trk"><b>Left Swing</b> <span class="tiles" data-t="U' L' U L | U F U' F'" data-n="3"></span></div><ul><li>Find a top edge with no yellow. Turn the top until its front color matches the center below.</li><li>Its top color matches the right center: Right Swing. The left center: Left Swing.</li><li>Stuck edge in the middle? Right Swing once to pop it out.</li></ul></div></div><div class="sb"><div class="num">4</div><div><h3>Yellow cross</h3><div class="pics"><figure><div data-d="ydot"></div><figcaption>Dot: any way</figcaption></figure><figure><div data-d="yl"></div><figcaption>L: hold like this</figcaption></figure><figure><div data-d="yline"></div><figcaption>Line: hold like this</figcaption></figure><figure><div data-d="ycross"></div><figcaption>Done</figcaption></figure></div><div class="trk"><b>Cross Maker</b> <span class="tiles" data-t="F | R U R' U' | F'" data-n="3"></span></div><ul><li>Look only at the yellow edges. Hold the shape as shown, do the Cross Maker, repeat until you get the cross.</li></ul></div></div><div class="sb"><div class="num">5</div><div><h3>Yellow edges</h3><div class="pics"><figure><div data-d="eadj"></div><figcaption>Side by side: hold here</figcaption></figure><figure><div data-d="eopp"></div><figcaption>Across from each other</figcaption></figure></div><div class="trk"><b>Edge Swapper</b> <span class="tiles" data-t="R U R' U | R U2 R'" data-n="3"></span></div><ul><li>Turn the top until 2 edges match their centers.</li><li>Side by side: hold them at the back and right, Edge Swapper, then U.</li><li>Across: Edge Swapper once, then look again.</li></ul></div></div><div class="sb"><div class="num">6</div><div><h3>Top corners to their spots</h3><div class="pics"><figure><div data-d="s3fit"></div><figcaption>A corner that fits</figcaption></figure><figure><div data-d="s3fitall"></div><figcaption>Done (twisted is OK)</figcaption></figure></div><div class="trk"><b>Corner Shuffle</b> <span class="tiles" data-t="U R U' L' | U R' U' L" data-n="3"></span></div><ul><li>Don't turn the top. A corner fits when its colors match the 3 centers around it.</li><li>Hold a fitting corner at the front-right, Shuffle. Once more if needed. None fit? Shuffle once anywhere first.</li></ul></div></div><div class="sb"><div class="num">7</div><div><h3>Twist the yellow corners</h3><div class="pics"><figure><div data-d="t3a"></div><figcaption>Hold it here</figcaption></figure><figure><div data-d="t3b"></div><figcaption>Yellow up, bottom messy</figcaption></figure><figure><div data-d="t3c"></div><figcaption>Turn top to next</figcaption></figure><figure><div data-d="t3d"></div><figcaption>All yellow up</figcaption></figure><figure><div data-d="t3e"></div><figcaption>Turn top: solved</figcaption></figure></div><div class="trk"><b>Twister (down, down, up, up)</b> <span class="tiles" data-t="R' D' | R D" data-n="3"></span></div><ul><li>Same as the 2x2: Twister until yellow is on top, always finish all 4 moves.</li><li>Turn only the top to the next twisted corner. The bottom fixes itself at the end.</li></ul></div></div></div>
+<div class="moves" id="moveList2"></div></div><div class="sheet"><h2>2x2 solution</h2><article class="step"><div class="num">1</div><div class="body"><h3>White layer</h3><p class="goal"><b>Goal:</b> White on the bottom, and each side's bottom row is one color.</p><div class="crow" data-r="w2"><p class="rc">Put a white corner here, over an empty spot. Repeat the Elevator until white is on the bottom.</p></div><ul class="notes"><li>Start with any one white corner on the bottom, white facing down.</li><li>A side's bottom row doesn't match? Hold that corner here, do the Elevator once to pop it out, and try another spot.</li></ul></div></article><article class="step"><div class="num">2</div><div class="body"><h3>Top corners to their spots</h3><p class="goal"><b>Goal:</b> Every top corner in its own spot. Twisted is OK.</p><div class="crow" data-r="a2"><p class="rc"><b>Exactly 1 fits</b> (its colors match the colors under it). Hold it here. Shuffle. Not done? Shuffle once more.</p></div><div class="crow" data-r="b2"><p class="rc"><b>2 fit across from each other.</b> Hold one here. Shuffle once. Now exactly 1 fits, so do the row above.</p></div><ul class="notes"><li>2 fit side by side? Keep turning the top until exactly 1 fits.</li></ul></div></article><article class="step"><div class="num">3</div><div class="body"><h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> All the yellow on top. Solved!</p><div class="crow" data-r="t2a"><p class="rc">Twisted corner here. Twister until its yellow is on top (2 or 4 times). Always finish all 4 moves.</p></div><div class="crow" data-r="t2b"><p class="rc">Turn <b>only the top</b> to bring the next twisted corner here.</p></div><div class="crow" data-r="t2c"><p class="rc">Twister again until its yellow is on top. The bottom fixes itself!</p></div><div class="crow" data-r="t2d"><p class="rc">Turn the top to line it up. Solved!</p></div><ul class="notes"><li>Never turn the whole cube during this step.</li></ul></div></article></div><div class="sheet"><h2>3x3 solution</h2><article class="step"><div class="num">1</div><div class="body"><h3>Daisy, then white cross</h3><p class="goal"><b>Goal:</b> A white cross on the bottom, each edge matching its center.</p><div class="crow" data-r="d3"><p class="rc">Make a daisy: the 4 white edges around the yellow center, white facing up.</p></div><div class="crow" data-r="c3"><p class="rc">Turn the top until a petal's other color is over its center. Turn that side twice. Do all 4.</p></div></div></article><article class="step"><div class="num">2</div><div class="body"><h3>White corners</h3><p class="goal"><b>Goal:</b> The whole white layer done.</p><div class="crow" data-r="w3"><p class="rc">White corner between its two color centers, held here. Repeat the Elevator until white is on the bottom.</p></div><ul class="notes"><li>A white corner stuck on the bottom? Hold it at the bottom-front-right and do the Elevator once to pop it up.</li></ul></div></article><article class="step"><div class="num">3</div><div class="body"><h3>Middle layer</h3><p class="goal"><b>Goal:</b> The bottom two layers done.</p><div class="crow" data-r="r3"><p class="rc">Top color matches the <b>right</b> center: Right Swing.</p></div><div class="crow" data-r="l3"><p class="rc">Top color matches the <b>left</b> center: Left Swing.</p></div><ul class="notes"><li>First find a top edge with no yellow, and turn the top until its front color matches the center below it.</li><li>Edge stuck in the middle? Right Swing once to pop it out.</li></ul></div></article><article class="step"><div class="num">4</div><div class="body"><h3>Yellow cross</h3><p class="goal"><b>Goal:</b> A yellow cross on top. Ignore the corners.</p><div class="crow" data-r="y1"><p class="rc"><b>Dot:</b> Cross Maker from any side. You get an L, so do the L row next.</p></div><div class="crow" data-r="y2"><p class="rc"><b>L:</b> hold it at the back-left like this. Do the <b>L Fixer</b> (like the Cross Maker, but the middle is U R U' R'). Straight to the cross!</p></div><div class="crow" data-r="y3"><p class="rc"><b>Line:</b> hold it sideways. Cross Maker gives the cross!</p></div></div></article><article class="step"><div class="num">5</div><div class="body"><h3>Yellow edges</h3><p class="goal"><b>Goal:</b> Each cross edge matches the center below it.</p><div class="crow" data-r="e1"><p class="rc"><b>2 side by side match:</b> hold them at the back and right. Edge Swapper, then turn the top once.</p></div><div class="crow" data-r="e2"><p class="rc"><b>2 across match:</b> Edge Swapper once, then turn the top and look again.</p></div><ul class="notes"><li>The dots show the centers.</li></ul></div></article><article class="step"><div class="num">6</div><div class="body"><h3>Top corners to their spots</h3><p class="goal"><b>Goal:</b> Every top corner in its own spot. Twisted is OK.</p><div class="crow" data-r="s3"><p class="rc">Hold a corner that fits here (its colors match the 3 centers around it). Shuffle. Once more if needed.</p></div><ul class="notes"><li>Don't turn the top in this step. No corner fits? Shuffle once from anywhere first.</li></ul></div></article><article class="step"><div class="num">7</div><div class="body"><h3>Twist the yellow corners</h3><p class="goal"><b>Goal:</b> All the yellow on top. Solved!</p><div class="crow" data-r="t3a"><p class="rc">Twisted corner here. Twister until its yellow is on top. Always finish all 4 moves.</p></div><div class="crow" data-r="t3b"><p class="rc">Turn <b>only the top</b> to bring the next twisted corner here.</p></div><div class="crow" data-r="t3c"><p class="rc">Twister again until its yellow is on top. The bottom fixes itself!</p></div><div class="crow" data-r="t3d"><p class="rc">Turn the top to line it up. Solved!</p></div><ul class="notes"><li>Never turn the whole cube during this step.</li></ul></div></article></div>
 <div class="sheet"><h2>2x2 Level 2: Ortega</h2>
-<div class="sb"><div class="num">1</div><div><h3>White face</h3><ul><li>Make the bottom all white. Side colors can be mixed. Use the Elevator: any empty spot is fine.</li></ul></div></div>
-<div class="sb"><div class="num">2</div><div><h3>Yellow on top</h3><p style="margin:0">Count yellow stickers on top. Turn the top to match a card.</p><div class="cases2" data-set="o2all"></div></div></div>
-<div class="sb"><div class="num">3</div><div><h3>Swap to solve</h3><div class="cases2" data-set="pbl"></div><ul><li>Top done? Flip the cube over (white on top) and do the same. Flip back, turn the top to line up. Solved!</li></ul></div></div>
+<article class="step"><div class="num">1</div><div class="body"><h3>White face</h3><ul><li>Make the bottom all white. Side colors can be mixed. Use the Elevator: any empty spot is fine.</li></ul></div></article>
+<article class="step"><div class="num">2</div><div class="body"><h3>Yellow on top</h3><p style="margin:0">Count yellow stickers on top. Turn the top to match a card.</p><div class="cases2" data-set="o2all"></div></div></article>
+<article class="step"><div class="num">3</div><div class="body"><h3>Swap to solve</h3><div class="cases2" data-set="pbl"></div><ul><li>Top done? Flip the cube over (white on top) and do the same. Flip back, turn the top to line up. Solved!</li></ul></div></article>
 </div><div class="sheet"><h2>3x3 Level 2: CFOP</h2>
-<div class="sb"><div class="num">1</div><div><h3>Cross on the bottom</h3><div class="cases2" data-set="cross"></div></div></div>
-<div class="sb"><div class="num">2</div><div><h3>Pairs (F2L): corner at the front-right</h3><div class="cases2" data-set="f2l"></div><ul><li>Piece stuck in a slot? Hold it at the front-right, R U R' to pop it out. No card matches? Use the Level 1 way.</li></ul></div></div>
-<div class="sb"><div class="num">3</div><div><h3>Yellow on top (OLL)</h3><h4 class="sub">3a. Yellow cross, then 3b. yellow corners</h4><div class="cases2" data-set="ollall"></div></div></div>
-<div class="sb"><div class="num">4</div><div><h3>Swap to solve (PLL)</h3><h4 class="sub">4a. Corners</h4><div class="cases2" data-set="pll1"></div><h4 class="sub">4b. Edges: corners lined up, solved side at the back</h4><div class="cases2" data-set="pll2"></div></div></div>
+<article class="step"><div class="num">1</div><div class="body"><h3>Cross on the bottom</h3><div class="cases2" data-set="cross"></div></div></article>
+<article class="step"><div class="num">2</div><div class="body"><h3>Pairs (F2L): corner at the front-right</h3><div class="cases2" data-set="f2l"></div><ul><li>Piece stuck in a slot? Hold it at the front-right, R U R' to pop it out. No card matches? Use the Level 1 way.</li></ul></div></article>
+<article class="step"><div class="num">3</div><div class="body"><h3>Yellow on top (OLL)</h3><h4 class="sub">3a. Yellow cross, then 3b. yellow corners</h4><div class="cases2" data-set="ollall"></div></div></article>
+<article class="step"><div class="num">4</div><div class="body"><h3>Swap to solve (PLL)</h3><h4 class="sub">4a. Corners</h4><div class="cases2" data-set="pll1"></div><h4 class="sub">4b. Edges: corners lined up, solved side at the back</h4><div class="cases2" data-set="pll2"></div></div></article>
 </div>
 </div></div></section>
 <section class="view" id="levels"><div class="band"><div class="wrap">
@@ -632,8 +534,8 @@ const DIA={
  s3wok:{n:3,mask:'bot',mark:'ok',ghost:2},
  s3edge:{n:3,mask:'f2l',setup:inv(RS),ring:[0,2,2]},
  s3mok:{n:3,mask:'f2l',mark:'ok',ghost:2},
- ydot:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),view:'top'},
- yl:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL),view:'top'},
+ ydot:{fin:1,n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),view:'top'},
+ yl:{fin:1,n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL),view:'top'},
  yline:{n:3,mask:'yel',setup:inv(FAL),view:'top'},
  ycross:{n:3,mask:'yel',setup:'',view:'top',mark:'ok'},
  edgesok:{n:3,mask:'edg',setup:'',view:'top',mark:'ok'},
@@ -670,7 +572,7 @@ const PLAY={
  elev3:{n:3,mask:'bot',setup:inv(rep(E,3)),trick:E},
  right3:{n:3,mask:'f2l',setup:inv(RS),trick:"U R U' R' | U' F' U F",once:1},
  left3:{n:3,mask:'f2l',setup:inv(LS),trick:"U' L' U L | U F U' F'",once:1},
- fal3:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),trick:"F | R U R' U' | F'",extra:['y']},
+ fal3:{n:3,mask:'yel',setup:inv(FAL),trick:"F | R U R' U' | F'",once:1},
  sune3:{n:3,mask:'edg',setup:inv(SUNE+' U'),trick:"R U R' U | R U2 R'",extra:['U']},
  shuf3:{n:3,setup:inv(NIK),trick:"U R U' L' | U R' U' L"},
  twist3:{n:3,setup:inv(TW),trick:"R' D' | R D",extra:['U'],tw:1}};
@@ -687,6 +589,36 @@ const MOVES=[['R','Right side turns up, away from you'],["R'",'Right side turns 
 document.getElementById('moveList').innerHTML=MOVES.map(([m,t])=>`<div class="mv">${iso(solved(3),3,{arrow:m,dim:m,label:'Move '+m})}<b>${m}</b><span>${t}</span></div>`).join('');
 document.getElementById('moveList2').innerHTML=MOVES.map(([m,t])=>`<div class="mv">${iso(solved(3),3,{arrow:m,dim:m,label:'Move '+m})}<b>${m}</b><span>${t}</span></div>`).join('');
 
+
+const DIAG="U2 "+NIK+" U' "+NIK, TW1="R' D' R D";
+const twR=(n,m)=>{const a=inv(TW),b=a+' '+TW2,c=b+' U',d=c+' '+TW2+' '+TW2;return{
+ a:{n,setup:a,alg:TW1,times:2,ring:[m,m,m],name:'Twister'},b:{n,setup:b,alg:'U',name:'Turn top'},
+ c:{n,setup:c,alg:TW1,times:4,ring:[m,m,m],name:'Twister'},d:{n,setup:d,alg:"U'",name:'Turn top',mark:'ok'}}};
+const T2=twR(2,1),T3=twR(3,2);
+const ROWS={
+ w2:{n:2,mask:'bot',setup:inv(rep(E,3)),alg:E,times:3,ring:[1,1,1],name:'Elevator',mark:'ok'},
+ a2:{n:2,setup:inv(NIK),alg:"U R U' L' | U R' U' L",hl:[[1,1,1]],ghost:1,name:'Corner Shuffle',mark:'ok'},
+ b2:{n:2,setup:DIAG,alg:"U R U' L' | U R' U' L",hl:[[1,1,1],[-1,1,-1]],ghost:1,name:'Corner Shuffle'},
+ t2a:T2.a,t2b:T2.b,t2c:T2.c,t2d:T2.d,
+ d3:{n:3,mask:'cross',setup:'',alg:'F2 R2 B2 L2',view:'top',name:'Make a daisy',free:1},
+ c3:{n:3,mask:'cross',setup:inv('U F2'),alg:'U | F2',name:'Match, then turn twice',mark:'ok'},
+ w3:{n:3,mask:'bot',setup:inv(rep(E,3)),alg:E,times:3,ring:[2,2,2],name:'Elevator',mark:'ok'},
+ r3:{n:3,mask:'f2l',setup:inv(RS),alg:"U R U' R' | U' F' U F",hl:[[0,2,2]],name:'Right Swing',mark:'ok'},
+ l3:{n:3,mask:'f2l',setup:inv(LS),alg:"U' L' U L | U F U' F'",hl:[[0,2,2]],name:'Left Swing',mark:'ok'},
+ y1:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),alg:"F R U R' U' F'",view:'top',name:'Cross Maker'},
+ y2:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL),alg:"F U R U' R' F'",view:'top',name:'L Fixer',mark:'ok'},
+ y3:{n:3,mask:'yel',setup:inv(FAL),alg:"F R U R' U' F'",view:'top',name:'Cross Maker',mark:'ok'},
+ e1:{n:3,mask:'edg',setup:inv(SUNE+' U'),alg:"R U R' U | R U2 R' | U",view:'top',name:'Edge Swapper, then U',mark:'ok'},
+ e2:{n:3,mask:'edg',setup:"R U2 R' U' R U' R' U R U2 R' U' R U' R'",alg:"R U R' U | R U2 R'",view:'top',name:'Edge Swapper'},
+ s3:{n:3,setup:inv(NIK),alg:"U R U' L' | U R' U' L",hl:[[2,2,2]],ghost:1,name:'Corner Shuffle',mark:'ok'},
+ t3a:T3.a,t3b:T3.b,t3c:T3.c,t3d:T3.d};
+function pic(st,d,o={}){return d.view=='top'?top(st,d.n,{cls:'',mark:o.mark}):iso(st,d.n,{ring:o.ring,hl:d.hl,ghost:d.ghost,mark:o.mark})}
+document.querySelectorAll('[data-r]').forEach(el=>{const d=ROWS[el.dataset.r];const st0=build(d.n,d.mask,d.free?'':d.setup);
+ let st1=st0;if(d.free){st1=doAlg(st0,d.alg,d.n)}else for(let k=0;k<(d.times||1);k++)st1=doAlg(st1,d.alg.replace(/\|/g,' '),d.n);
+ const before=d.free?pic(st0,d,{}):pic(st0,d,{ring:d.ring});const after=pic(st1,d,{mark:d.mark});
+ const trick=d.free?`<div class="tk"><b>${d.name}</b></div>`:`<div class="tk"><b>${d.name}</b><span class="tiles">${tiles(d.alg,d.n)}</span>${d.times?`<span class="times">repeat until done (${d.times}× here)</span>`:''}</div>`;
+ if(d.free){el.insertAdjacentHTML('afterbegin',`<div class="cr"><figure class="cf">${after}<figcaption>${d.name}</figcaption></figure></div>`);return}
+ el.insertAdjacentHTML('afterbegin',`<div class="cr"><figure class="cf">${before}<figcaption>Start</figcaption></figure><span class="ar">→</span>${trick}<span class="ar">→</span><figure class="cf">${after}<figcaption>Finish</figcaption></figure></div>`)});
 const XL={U:'Turn top (U)',y:'Turn whole cube (y)'};
 document.querySelectorAll('[data-p]').forEach(el=>mkPlayer(el,PLAY[el.dataset.p],el.dataset.top=='1'));
 function mkPlayer(el,d,showTop){
@@ -728,7 +660,7 @@ const CASES={
  wheel2:{n:2,view:'top',mask:'oll',alg:"R U2 R2 U' | R2 U' R2 U2 R",name:'Wheel'},
  done2:{n:2,view:'top',alg:'',setup:'U',name:'Headlights on all 4 sides',sub:'This layer is done. Turn it to line up later.',skip:1},
  tsw2:{n:2,view:'top',alg:TPg,arr:'c',name:'T Swap',sub:'Headlights on one side: hold them on the <b>left</b>.'},
- none2:{n:2,view:'top',alg:TPg,setup:inv(YP),arr:'c',name:'No headlights',sub:'Do the T Swap once, any way you hold it. Now you have headlights!'},
+ none2:{fin:1,n:2,view:'top',alg:TPg,setup:inv(YP),arr:'c',name:'No headlights',sub:'Do the T Swap once, any way you hold it. Now you have headlights!'},
  x1:{n:3,mask:'cross',ghost:2,hlh:[[0,-2,2]],alg:"U | F2",name:'White on top',sub:'Turn the top until its other color is over its center. Turn that side twice.'},
  x2:{n:3,mask:'cross',ghost:2,hlh:[[0,-2,2]],alg:"U' R' F R",name:'White facing you',sub:'Its other color on top, over its center.'},
  x3:{n:3,mask:'cross',ghost:2,hlh:[[0,-2,2]],alg:"F",name:'In the middle',sub:'Its other color next to its center? Turn that side once to drop it in.'},
@@ -751,10 +683,10 @@ const CASES={
  wheel3:{n:3,view:'top',mask:'oll',alg:"R U2 R2 U' | R2 U' R2 U2 R",name:'Wheel'},
  done3:{n:3,view:'top',mask:'corn',alg:'',setup:'',name:'Headlights on all 4 sides',sub:'Corners done! Go to 4b.',skip:1},
  tsw3:{n:3,view:'top',mask:'corn',alg:TPg,arr:'c',name:'T Swap',sub:'Headlights on one side: hold them on the <b>left</b>. Same as the 2x2!'},
- none3:{n:3,view:'top',mask:'corn',alg:TPg,setup:inv(YP),arr:'c',name:'No headlights',sub:'T Swap once, any way you hold it. Now you have headlights!'},
+ none3:{fin:1,n:3,view:'top',mask:'corn',alg:TPg,setup:inv(YP),arr:'c',name:'No headlights',sub:'T Swap once, any way you hold it. Now you have headlights!'},
  ua:{n:3,view:'top',alg:UA,arr:'e',name:'Edge Spin Right',sub:'Solved side at the back. The front edge goes <b>right</b>.'},
  ub:{n:3,view:'top',alg:UB,arr:'e',name:'Edge Spin Left',sub:'Solved side at the back. The front edge goes <b>left</b>.'},
- nos:{n:3,view:'top',alg:UA,setup:inv(HP),arr:'e',name:'No solved side',sub:'Edge Spin Right once, any way you hold it. Then look again.'},
+ nos:{fin:1,n:3,view:'top',alg:UA,setup:inv(HP),arr:'e',name:'No solved side',sub:'Edge Spin Right once, any way you hold it. Then look again.'},
 };
 const SETS={o2all:['sune2','anti2','head2','cham2','bow2','car2','wheel2'],o2one:['sune2','anti2'],o2two:['head2','cham2','bow2'],o2zero:['car2','wheel2'],pbl:['done2','tsw2','none2'],
  cross:['x1','x2','x3'],f2l:['fa','fb','fc','fd','fe','ff','fg'],oll1:['ydot','yl','yline'],ollall:['ydot','yl','yline','sune3','anti3','head3','cham3','bow3','car3','wheel3'],
@@ -762,9 +694,13 @@ const SETS={o2all:['sune2','anti2','head2','cham2','bow2','car2','wheel2'],o2one
 function autoArr(st,n,kind){const m=n-1,out=[];for(const s of st){if(s.p[1]!=m||s.nr[1]!=1)continue;const isC=Math.abs(s.p[0])==m&&Math.abs(s.p[2])==m,isE=!isC&&(s.p[0]==0)!=(s.p[2]==0);
  if(!(isC||isE)||(kind=='c'&&!isC)||(kind=='e'&&!isE))continue;if(s.p.join()!=s.h.join())out.push([s.p,s.h])}return out}
 const caseState=c=>build(c.n,c.mask||'all',c.setup!=null?c.setup:inv(c.alg.replace(/\|/g,' ')));
+function casePic(st,c,o={}){return c.view=='top'?top(st,c.n,{cls:'',arr:o.arr,mark:o.mark}):iso(st,c.n,{hl:o.hl,ghost:c.ghost,label:c.name,mark:o.mark})}
 function caseCard(k){const c=CASES[k],st=caseState(c);
- const pic=c.view=='top'?top(st,c.n,{cls:'',arr:c.arr?autoArr(st,c.n,c.arr):null}):iso(st,c.n,{hl:c.hlh?c.hlh.map(h=>st.find(t=>t.h.join()==h.join()).p):null,ghost:c.ghost,label:c.name});
- return `<div class="cc${c.skip?' skip':''}" data-k="${k}"><div class="cpic">${pic}</div><b>${c.name}</b>${c.sub?`<small>${c.sub}</small>`:''}${c.alg?`<div class="tiles">${tiles(c.alg,c.n)}</div><button class="watch" data-k="${k}">Watch it</button>`:''}</div>`}
+ const hl=c.hlh?c.hlh.map(h=>st.find(t=>t.h.join()==h.join()).p):null;
+ const start=casePic(st,c,{arr:c.arr?autoArr(st,c.n,c.arr):null,hl});
+ if(!c.alg)return `<div class="crow cc skip" data-k="${k}"><div class="cr"><figure class="cf">${start}<figcaption>Start</figcaption></figure><div class="tk"><b>${c.name}</b>${c.sub?`<span class="rc">${c.sub}</span>`:''}</div></div></div>`;
+ const end=casePic(doAlg(st,c.alg.replace(/\|/g,' '),c.n),c,{mark:c.fin?null:'ok'});
+ return `<div class="crow cc" data-k="${k}"><div class="cr"><figure class="cf">${start}<figcaption>Start</figcaption></figure><span class="ar">→</span><div class="tk"><b>${c.name}</b><span class="tiles">${tiles(c.alg,c.n)}</span>${c.sub?`<span class="rc">${c.sub}</span>`:''}<button class="watch" data-k="${k}">Watch it</button></div><span class="ar">→</span><figure class="cf">${end}<figcaption>Finish</figcaption></figure></div></div>`}
 document.querySelectorAll('[data-set]').forEach(el=>{el.innerHTML=SETS[el.dataset.set].map(caseCard).join('')});
 document.addEventListener('click',e=>{const b=e.target.closest('button.watch');if(!b)return;const c=CASES[b.dataset.k],body=b.closest('.body'),box=body&&body.querySelector('.watchbox');if(!box)return;
  body.querySelectorAll('.cc.sel').forEach(x=>x.classList.remove('sel'));b.closest('.cc').classList.add('sel');
