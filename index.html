@@ -760,7 +760,7 @@ function bigSets(n){const P='b'+n,o={ctr:[],edg:[],last:[],par:[]};
  if(n%2)o.ctr.push(P+'cm');o.ctr.push(P+'cb');for(const k of CEK[n])o.ctr.push(P+'ce'+k);o.ctr.push(P+'cc');
  if(n>5){o.edg.push(P+'j3l',P+'j3h')}o.edg.push(P+'j2l',P+'j2h',P+'fl');
  if(n>4){for(let k=n>5?3:2;k>=2;k--)o.last.push(P+'w'+k)}
- if(!(n%2))o.par.push(P+'of',P+'ps');return o}
+ if(!(n%2))o.par.push(P+'of',P+'ps',P+'pa');return o}
 function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
  const par=!(n%2);
  return `<div class="band"><div class="wrap">
@@ -817,7 +817,7 @@ function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
   ${par?`<h4 class="sub">Parity: two cases a 3x3 can't have</h4>
   <p class="first">Even cubes (4x4, 6x6) sometimes show a case that's impossible on a 3x3. Don't worry, it isn't your fault! Fix it, then carry on.</p>
   <div class="cases2" data-set="${P}par"></div><div class="watchbox"></div>
-  <ul class="notes"><li><b>Edge Flip</b>: at the yellow cross step you see 1 or 3 yellow edges pointing up (never 0, 2 or 4 on a 3x3). Hold a bad edge at the top front.</li><li><b>Edge Swap</b>: at the last step two edges across from each other are swapped, or you get a case none of your tricks fit. Hold them front and back.</li><li>Not sure? Edge Swap once, then use your normal tricks again.</li></ul>`:`<p class="note">Fixed centers and Wing-Flipped edges mean the ${n}x${n} never gets parity at this stage. It solves exactly like a 3x3.</p>`}
+  <ul class="notes"><li><b>Edge Flip</b>: at the yellow cross step you see 1 or 3 yellow edges pointing up (never 0, 2 or 4 on a 3x3). Hold a bad edge at the top front.</li><li><b>Edge Swap</b>: at the last step two edges are swapped, or you get a case none of your tricks fit. Across from each other: hold them front and back. Side by side: hold them back and left, then finish with an Edge Spin.</li><li>Not sure? Edge Swap once, then use your normal tricks again.</li></ul>`:`<p class="note">Fixed centers and Wing-Flipped edges mean the ${n}x${n} never gets parity at this stage. It solves exactly like a 3x3.</p>`}
  </div></article>
 </div></div>`}
 const BIGHUB=`<div class="band"><div class="wrap">
@@ -1043,6 +1043,7 @@ for(const n of [4,5,6,7]){const P='b'+n,m=n-1,ss=bigSets(n),yo=h=>-m+2*(h-1),inn
  CASES[P+'fl']={n,mask:'eFL',ghost:1,alg:FLIPG,setup:inv(BJ(2,0))+' '+inv(FLIPPER),hlh:[[-m,yo(2),m]],name:'Flipper',sub:'Matching piece at the <b>same</b> height as the gap? The Flipper flips the right edge. Then do the Join.',fin:1};
  for(let k=2;k<=3;k++)CASES[P+'w'+k]={n,mask:'eUF',alg:WF(k),name:'Wing Flip'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Last edge at the top front. Its ${inn?(k==2?'outer':'inner')+' ':''}pieces are swapped around the middle. Same moves as the 4x4 Edge Flip, using the ${k}R and ${k}L layers.`};
  if(!(n%2)){CASES[P+'of']={n,view:'top',alg:WF(n==4?2:'2-3'),name:'Edge Flip',sub:'One edge flipped. Hold it at the top front. '+RHY};
+  CASES[P+'pa']={n,view:'top',alg:ESW[n],setup:inv(ESW[n]+" U' R2 U R U R' U' R' U' R' U R' U"),fin:1,name:'Edge Swap (side by side)',sub:'Two edges next to each other swapped? Hold them at the <b>back and left</b>. Do the same Edge Swap. Now it is a normal 3x3 case: finish with your Edge Spin cards.'};
   CASES[P+'ps']={n,view:'top',alg:ESW[n],name:'Edge Swap',sub:'Two edges swapped across. Hold them at the front and back. <b>Rhythm:</b> all double turns. Inner R2, then a top, three times: U2, then 2 layers, then just the inner layer.'}}
  Object.assign(SETS,{[P+'ctr']:ss.ctr,[P+'edg']:ss.edg,[P+'last']:ss.last,[P+'par']:ss.par})}
 
