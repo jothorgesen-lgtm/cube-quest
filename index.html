@@ -770,7 +770,7 @@ function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
 
  <article class="step"><div class="num">1</div><div class="body">
   <h3>Centers</h3><p class="goal"><b>Goal:</b> Each side has a ${c}×${c} center of one color.</p>
-  <p class="first">Build each center <b>on the top</b>, taking pieces from the <b>front</b>. Order: white, then yellow, then the 4 sides.</p>
+  <p class="first">Build each center <b>on the top</b>, taking pieces from the <b>front</b>. Order: <b>white, yellow, red, green, orange, blue</b>.</p>
   <div class="rule"><div data-d="${P}lift"></div><p><b>The Lifts only change the top and the front.</b> So a finished center is safe anywhere except the front. Never take pieces from a finished center.</p></div>
   ${b.fixed?`<p class="note">Fixed centers: the middle piece of each center never moves, so it tells you the color. White's middle is opposite yellow's, as always.</p>`:`<div class="stuck"><b>Color order matters!</b> The ${n}x${n} has no fixed centers. Yellow goes opposite white. Then with yellow on top and green in front: <b>orange on the right</b>, <b>blue on the back</b>, <b>red on the left</b>. Same as your 3x3.</div>`}
   <div class="cases2" data-set="${P}ctr"></div>
@@ -780,7 +780,7 @@ function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
    <li>Bar in the wrong column? Turn the front twice (F2) to move it to the other side.</li>
    <li>Needed pieces on the left, right or back? Turn the whole cube sideways (y) to bring them to the front. The top stays on top.</li>
    <li><b>White done?</b> Flip the cube (x2) so white is on the bottom. Build yellow on top.</li>
-   <li><b>Side centers:</b> turn the cube (z) so white and yellow are on the left and right. Build on top. For the next one, turn the cube (x) so a new center comes up. The last two finish together.</li>
+   <li><b>Side centers:</b> start with yellow on top and green in front, then turn the cube once (z) so yellow is on the right and white on the left. Build <b>red</b> on top. Then turn the cube (x) each time to bring the next one up: <b>green</b>, then <b>orange</b>. <b>Blue</b> finishes along with orange.</li>
   </ul>
  </div></article>
 
@@ -843,7 +843,7 @@ for(const n of [4,5,6,7]){const P='b'+n;
  DIA[P+'lift']={n,mask:'cYG',arrow:'2R',dim:'2R'}}
 {const pp=document.getElementById('paper').querySelector('.wrap');
  const sh=n=>{const P='b'+n,ss=bigSets(n);return `<div class="sheet" data-tab="${n}x${n}"><h2>${n}x${n} solution</h2>
-<article class="step"><div class="num">1</div><div class="body"><h3>Centers</h3><ul><li>Build each center on top, taking pieces from the front. White first (then x2 so it's on the bottom), then yellow, then the sides (z first, so white and yellow are left and right; x for the next one).</li><li>Lifts only change the top and front. Never take pieces from a finished center.${BIG[n].fixed?'':' Color order: yellow top, green front, orange right, blue back, red left.'}</li></ul><div class="cases2" data-set="${P}ctr"></div></div></article>
+<article class="step"><div class="num">1</div><div class="body"><h3>Centers</h3><ul><li>Build each center on top, taking pieces from the front. Order: white (then x2 so it's on the bottom), yellow, red, green, orange, blue. For the sides: yellow top, green front, then z (yellow right, white left) and build red on top; x to bring up green, then orange. Blue finishes with orange.</li><li>Lifts only change the top and front. Never take pieces from a finished center.${BIG[n].fixed?'':' Color order: yellow top, green front, orange right, blue back, red left.'}</li></ul><div class="cases2" data-set="${P}ctr"></div></div></article>
 <article class="step"><div class="num">2</div><div class="body"><h3>Edges</h3><ul><li>Edge you're building at the front-left. Matching piece at the front-right, opposite height to the gap (move it with U, D, R, B only). Same height? Flipper first.${n>5?' Fill inner spots first, then outer.':''}</li><li>Never a finished edge at the front-right during a Join.</li></ul><div class="cases2" data-set="${P}edg"></div>${ss.last.length?`<p style="margin:0">Last edge swapped around its middle? Hold it at the top front:</p><div class="cases2" data-set="${P}last"></div>`:''}</div></article>
 <article class="step"><div class="num">3</div><div class="body"><h3>Solve like a 3x3</h3><ul><li>Use your 3x3 method with outer turns only (R, U, F, L, D, B).</li>${ss.par.length?'<li>1 or 3 yellow edges up at the cross step: Edge Flip. Two edges swapped across at the end: Edge Swap.</li>':''}</ul>${ss.par.length?`<div class="cases2" data-set="${P}par"></div>`:''}</div></article>
 </div>`};
