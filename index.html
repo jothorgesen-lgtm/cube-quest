@@ -741,8 +741,9 @@ Object.assign(MASK,{cYG:(h,c,n)=>pt(h,n)==1&&(c=='Y'||c=='G'),ctr:(h,c,n)=>pt(h,
  eFL:(h,c,n)=>pt(h,n)==1||(pt(h,n)==2&&h[0]==-(n-1)&&h[2]==n-1),eUF:(h,c,n)=>pt(h,n)==1||(pt(h,n)==2&&h[1]==n-1&&h[2]==n-1)});
 const FLIPPER="R U R' F R' F' R",FLIPG="R U R' F | R' F' R";
 const BJ=(k,hi)=>{const p=k==2?'':k;return hi?`${p}Uw' | ${FLIPG} | ${p}Uw`:`${p}Dw | ${FLIPG} | ${p}Dw'`};
-const WF=k=>`${k}R2 B2 U2 | ${k}L U2 ${k}R' U2 | ${k}R U2 F2 ${k}R | F2 ${k}L' B2 ${k}R2`;
-const ESW={4:"2R2 U2 2R2 | Uw2 2R2 2U2",6:"2-3R2 U2 2-3R2 | 3Uw2 2-3R2 2-3U2"};
+const WF=k=>`${k}R2 B2 U2 | ${k}L U2 | ${k}R' U2 | ${k}R U2 | F2 ${k}R F2 | ${k}L' B2 ${k}R2`;
+const ESW={4:"2R2 U2 | 2R2 Uw2 | 2R2 2U2",6:"2-3R2 U2 | 2-3R2 3Uw2 | 2-3R2 2-3U2"};
+const RHY='<b>Rhythm:</b> every other move is a double turn. It starts with <b>R2 B2</b> and ends with <b>B2 R2</b> (inner layers), with three "slice, U2" beats in the middle.';
 const BIG={
  4:{fixed:0,lead:'The 4x4 has no fixed centers and two "parity" cases at the end. It is the classic first big cube.',
   quirks:['<b>No fixed centers.</b> You decide where each center goes, so you have to build them in the right color order.','<b>Edges come in 2 pieces</b> that you pair up.','<b>Parity:</b> at the 3x3 stage you can get one flipped edge, or two edges swapped. Two special tricks fix them.']},
@@ -752,10 +753,11 @@ const BIG={
   quirks:['<b>No fixed centers</b>, like the 4x4. Build them in the right color order.','<b>Edges have 4 pieces:</b> 2 inner and 2 outer. Build them from the middle out.','<b>Parity:</b> the last edge can need a Wing Flip, and the 3x3 stage can need the Edge Flip or Edge Swap.']},
  7:{fixed:1,lead:'The 7x7 is like a big 5x5: fixed centers and no parity at the 3x3 stage. It just takes longer. Take breaks!',
   quirks:['<b>Fixed centers</b>, like the 5x5 and 3x3.','<b>Edges have 5 pieces:</b> a middle piece, 2 inner and 2 outer. Build them from the middle out.','<b>The last edge</b> can need a Wing Flip (inner or outer pieces).']}};
+const CEK={4:[],5:[3],6:[3,4],7:[4,3,5]};
 const NM={4:'four',5:'five',6:'six',7:'seven'};
 function bigSets(n){const P='b'+n,o={ctr:[],edg:[],last:[],par:[]};
  for(let k=2;k<=Math.floor(n/2);k++)o.ctr.push(P+'cl'+k);
- if(n%2)o.ctr.push(P+'cm');o.ctr.push(P+'cb');
+ if(n%2)o.ctr.push(P+'cm');o.ctr.push(P+'cb');for(const k of CEK[n])o.ctr.push(P+'ce'+k);
  if(n>5){o.edg.push(P+'j3l',P+'j3h')}o.edg.push(P+'j2l',P+'j2h',P+'fl');
  if(n>4){for(let k=n>5?3:2;k>=2;k--)o.last.push(P+'w'+k)}
  if(!(n%2))o.par.push(P+'of',P+'ps');return o}
@@ -777,7 +779,7 @@ function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
   <div class="watchbox"></div>
   <ul class="notes">
    <li><b>Make a bar first.</b> Turn the front (F) to line pieces up in the column the Lift uses. Single pieces work too: everything in that front column goes up, and whatever sat in the landing spot comes down.</li>
-   <li>Bar in the wrong column? Turn the front twice (F2) to move it to the other side.</li>
+   ${CEK[n].length?`<li><b>Last few edge-of-center pieces?</b> (Not the corners of the center.) Use the <b>Center Edge Swap</b>: turn F and U to line up the two wrong pieces like the picture. It swaps only those two, so finished parts stay put.</li>`:''}<li>Bar in the wrong column? Turn the front twice (F2) to move it to the other side.</li>
    <li>Needed pieces on the left, right or back? Turn the whole cube sideways (y) to bring them to the front. The top stays on top.</li>
    <li><b>White done?</b> Flip the cube (x2) so white is on the bottom. Build yellow on top.</li>
    <li><b>Side centers:</b> start with yellow on top and green in front, then turn the cube once (z) so yellow is on the right and white on the left. Build <b>red</b> on top. Then turn the cube (x) each time to bring the next one up: <b>green</b>, then <b>orange</b>. <b>Blue</b> finishes along with orange.</li>
@@ -789,6 +791,12 @@ function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
   <p class="first">Hold the edge you're building at the <b>front-left</b>. Find a matching piece and bring it to the <b>front-right</b> with U, D, R or B turns (never L or F). It has to sit at the <b>opposite height</b> of the gap. The ringed piece is the one that moves.</p>
   ${b.fixed?`<p class="note">Build around the edge's middle piece. It never changes height.</p>`:''}
   ${inn?`<div class="stuck"><b>Middle out!</b> Fill the inner spots first (3Dw or 3Uw' Joins), then the outer ones (Dw or Uw' Joins). An inner Join also swaps the outer spot below or above it, which is fine while that spot is still empty.</div>`:''}
+  <div class="strip">
+   <figure class="panel"><div data-d="${P}e1"></div><figcaption><b>1. Pick an edge.</b> Any edge that isn't finished. Hold it at the front-left. Its ${n%2?'middle piece':n==4?'top piece':'top inner piece'} tells you its colors (here green and red). The other spots on that edge are <b>gaps</b>.</figcaption></figure>
+   <figure class="panel"><div data-d="${P}e2"></div><figcaption><b>2. Find a match.</b> Look all over the cube for another green-red piece. Bring it to the front-right with U, D, R or B, at the <b>opposite height</b> of a gap. Same height? Flipper.</figcaption></figure>
+   <figure class="panel"><div data-d="${P}e3"></div><figcaption><b>3. Join.</b> Do the Join card for that gap. One more piece matches. Repeat until the whole edge is green-red${inn?', inner spots first':''}.</figcaption></figure>
+  </div>
+  <p class="first">The Join cards:</p>
   <div class="cases2" data-set="${P}edg"></div>
   <div class="watchbox"></div>
   <ul class="notes">
@@ -840,7 +848,11 @@ for(const n of [4,5,6,7])document.getElementById('cube-'+n).innerHTML=bigPage(n)
  document.getElementById('bigMoves').innerHTML=BM.map(([mv,n,t])=>`<div class="mv">${iso(solved(n),n,{arrow:mv,dim:mv,label:'Move '+mv})}<b>${mv}</b><span>${t}</span></div>`).join('')}
 for(const n of [4,5,6,7]){const P='b'+n;
  DIA[P+'pc']={n,mask:'ctr',mark:'ok'};DIA[P+'pe']={n,mask:'ctrE',mark:'ok'};DIA['solved'+n]=DIA['solved'+n]||{n,mark:'ok'};
- DIA[P+'lift']={n,mask:'cYG',arrow:'2R',dim:'2R'}}
+ DIA[P+'lift']={n,mask:'cYG',arrow:'2R',dim:'2R'};
+ {const m=n-1,gy=n%2?0:(n==4?1:1),k=n>5?3:2,J=BJ(k,0),set=k==3?inv(BJ(2,0))+' '+inv(J):inv(J),home=[-m,-m+2*(k-1),m];
+  MASK[P+'g']=(h,c,nn)=>pt(h,nn)==1||(pt(h,nn)==2&&h[0]==-m&&h[2]==m&&h[1]==gy);
+  const st=build(n,'all',set),pp=st.find(t=>t.h.join()==home.join()).p;
+  DIA[P+'e1']={n,mask:P+'g',ghost:1};DIA[P+'e2']={n,mask:'eFL',ghost:1,setup:set,hl:[pp]};DIA[P+'e3']={n,mask:'eFL',ghost:1,setup:set+' '+J}}}
 {const pp=document.getElementById('paper').querySelector('.wrap');
  const sh=n=>{const P='b'+n,ss=bigSets(n);return `<div class="sheet" data-tab="${n}x${n}"><h2>${n}x${n} solution</h2>
 <article class="step"><div class="num">1</div><div class="body"><h3>Centers</h3><ul><li>Build each center on top, taking pieces from the front. Order: white (then x2 so it's on the bottom), yellow, red, green, orange, blue. For the sides: yellow top, green front, then z (yellow right, white left) and build red on top; x to bring up green, then orange. Blue finishes with orange.</li><li>Lifts only change the top and front. Never take pieces from a finished center.${BIG[n].fixed?'':' Color order: yellow top, green front, orange right, blue back, red left.'}</li></ul><div class="cases2" data-set="${P}ctr"></div></div></article>
@@ -1018,6 +1030,7 @@ Object.assign(SETS,{rfb:['rf1'],rdr:['rd1','rd2'],rsb:RU.map((x,i)=>'rr'+i),rsbk
 for(const n of [4,5,6,7]){const P='b'+n,m=n-1,ss=bigSets(n),yo=h=>-m+2*(h-1),inn=n>5;
  for(let k=2;k<=Math.floor(n/2);k++)CASES[P+'cl'+k]={n,mask:'cYG',alg:`${k}R U2 ${k}R'`,name:'Bar Lift'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Yellow bar in the front, in the ${k}R column. Turn the top so the gap is in the matching column on the <b>left</b>.`};
  CASES[P+'cm']={n,mask:'cYG',alg:"M' U M",name:'Middle Lift',sub:"Yellow bar in the front's middle column. It lands in the top's middle row, going left to right."};
+ for(const k of CEK[n])CASES[P+'ce'+k]={n,mask:'cYG',alg:`2R U' ${k}R U | 2R' U' ${k}R' U`,name:'Center Edge Swap'+(CEK[n].length>1?` (${k}R)`:''),sub:`Swaps just 2 pieces: the one in the top row of the front center, in the ${k}R column, and the one in the right column of the top center. Everything else stays.`};
  CASES[P+'cb']={n,mask:'cYG',ghost:2,alg:'2R2 U2 2R2',name:'Bottom Lift',sub:'Yellow bar on the bottom, in the 2R column. Only when the bottom center is not finished.'};
  const J=(key,k,hi,name,sub)=>{const h=hi?n+1-k:k;CASES[P+key]={n,mask:'eFL',ghost:1,alg:BJ(k,hi),hlh:[[-m,yo(h),m]],name,sub,
   setup:k==3?inv(BJ(2,hi))+' '+inv(BJ(3,hi)):undefined,fin:k==3?1:0}};
@@ -1026,9 +1039,9 @@ for(const n of [4,5,6,7]){const P='b'+n,m=n-1,ss=bigSets(n),yo=h=>-m+2*(h-1),inn
  J('j2l',2,0,(inn?'Outer':'Edge')+' Join (low)',`Gap ${inn?'at the lowest spot':'low'} on the left. Matching piece ${inn?'at the highest spot':'high'} on the right.`);
  J('j2h',2,1,(inn?'Outer':'Edge')+' Join (high)',`Gap ${inn?'at the highest spot':'high'} on the left. Matching piece ${inn?'at the lowest spot':'low'} on the right.`);
  CASES[P+'fl']={n,mask:'eFL',ghost:1,alg:FLIPG,setup:inv(BJ(2,0))+' '+inv(FLIPPER),hlh:[[-m,yo(2),m]],name:'Flipper',sub:'Matching piece at the <b>same</b> height as the gap? The Flipper flips the right edge. Then do the Join.',fin:1};
- for(let k=2;k<=3;k++)CASES[P+'w'+k]={n,mask:'eUF',alg:WF(k),name:'Wing Flip'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Last edge at the top front. Its ${inn?(k==2?'outer':'inner')+' ':''}pieces are swapped around the middle.`};
- if(!(n%2)){CASES[P+'of']={n,view:'top',alg:WF(n==4?2:'2-3'),name:'Edge Flip',sub:'One edge flipped. Hold it at the top front.'};
-  CASES[P+'ps']={n,view:'top',alg:ESW[n],name:'Edge Swap',sub:'Two edges swapped across. Hold them at the front and back.'}}
+ for(let k=2;k<=3;k++)CASES[P+'w'+k]={n,mask:'eUF',alg:WF(k),name:'Wing Flip'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Last edge at the top front. Its ${inn?(k==2?'outer':'inner')+' ':''}pieces are swapped around the middle. Same moves as the 4x4 Edge Flip, using the ${k}R and ${k}L layers.`};
+ if(!(n%2)){CASES[P+'of']={n,view:'top',alg:WF(n==4?2:'2-3'),name:'Edge Flip',sub:'One edge flipped. Hold it at the top front. '+RHY};
+  CASES[P+'ps']={n,view:'top',alg:ESW[n],name:'Edge Swap',sub:'Two edges swapped across. Hold them at the front and back. <b>Rhythm:</b> all double turns. Inner R2, then a top, three times: U2, then 2 layers, then just the inner layer.'}}
  Object.assign(SETS,{[P+'ctr']:ss.ctr,[P+'edg']:ss.edg,[P+'last']:ss.last,[P+'par']:ss.par})}
 
 document.querySelectorAll('[data-set]').forEach(el=>{el.innerHTML=SETS[el.dataset.set].map(caseCard).join('')});
