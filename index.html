@@ -210,6 +210,8 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
 .watchbox h4{margin:0 0 6px;font:600 22px Fredoka,sans-serif}
 .lvl{display:inline-block;background:var(--yel);color:#151922;font-weight:800;border-radius:99px;padding:2px 12px;font-size:15px;margin-bottom:8px}
 .sheet .cc .watch{display:none}
+/* phones: long tricks wrap instead of running off the screen */
+@media screen and (max-width:600px){.grp{flex-wrap:wrap;max-width:100%}.tk{max-width:100%}.tk .tiles{max-width:100%}}
 .sheet h4.sub{font-size:15px;margin:6px 0 0}
 .sheet .sb:has(.cases2){break-inside:auto}
 .sheet .sb h3,.sheet h4.sub{break-after:avoid}
@@ -942,9 +944,9 @@ const ROWS={
  w3:{n:3,mask:'bot',setup:inv(rep(E,3)),alg:E,times:3,ring:[2,2,2],name:'Elevator',mark:'ok'},
  r3:{n:3,mask:'f2l',setup:inv(RS),alg:"U R U' R' | U' F' U F",hl:[[0,2,2]],name:'Right Swing',mark:'ok'},
  l3:{n:3,mask:'f2l',setup:inv(LS),alg:"U' L' U L | U F U' F'",hl:[[0,2,2]],name:'Left Swing',mark:'ok'},
- y1:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),alg:"F R U R' U' F'",view:'top',name:'Cross Maker'},
- y2:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL),alg:"F U R U' R' F'",view:'top',name:'L Fixer',mark:'ok'},
- y3:{n:3,mask:'yel',setup:inv(FAL),alg:"F R U R' U' F'",view:'top',name:'Cross Maker',mark:'ok'},
+ y1:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL)+' U2 '+inv(FAL),alg:"F R U | R' U' F'",view:'top',name:'Cross Maker'},
+ y2:{n:3,mask:'yel',setup:inv(FAL)+' '+inv(FAL),alg:"F U R | U' R' F'",view:'top',name:'L Fixer',mark:'ok'},
+ y3:{n:3,mask:'yel',setup:inv(FAL),alg:"F R U | R' U' F'",view:'top',name:'Cross Maker',mark:'ok'},
  e1:{n:3,mask:'edg',setup:inv(SUNE+' U'),alg:"R U R' U | R U2 R' | U",view:'top',name:'Edge Swapper, then U',mark:'ok'},
  e2:{n:3,mask:'edg',setup:"R U2 R' U' R U' R' U R U2 R' U' R U' R'",alg:"R U R' U | R U2 R'",view:'top',name:'Edge Swapper'},
  s3:{n:3,setup:inv(NIK),alg:"U R U' L' | U R' U' L",hl:[[2,2,2]],ghost:1,name:'Corner Shuffle',mark:'ok'},
