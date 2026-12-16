@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cube Quest</title>
-<meta name="claude:search" content="A kid-friendly guide to solving the 2x2 and 3x3 puzzle cubes, from the beginner layer-by-layer method up to Level 2 speedcubing methods (Ortega for the 2x2; CFOP, Roux and ZZ for the 3x3). It teaches move notation with pictures and letters, shows each step with colored cube diagrams you can step through move by move, and has a level-up checklist, a stopwatch and printable certificates. Bright yellow and blue pages that also print as booklets.">
+<meta name="claude:search" content="A kid-friendly guide to solving the 2x2 and 3x3 puzzle cubes, from the beginner layer-by-layer method up to Level 2 speedcubing methods (Ortega for the 2x2; CFOP, Roux and ZZ for the 3x3), plus reduction guides for the 4x4, 5x5, 6x6 and 7x7 with their parity fixes. It teaches move notation with pictures and letters, shows each step with colored cube diagrams you can step through move by move, and has a level-up checklist, a stopwatch and printable certificates. Bright yellow and blue pages that also print as booklets.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -214,7 +214,7 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
 .sheet .sb:has(.cases2){break-inside:auto}
 .sheet .sb h3,.sheet h4.sub{break-after:avoid}
 @media print{
- body>*:not(#paper){display:none!important}
+ body>*:not(#paper):not(#syms){display:none!important}
  #paper{display:block!important}
  .noprint{display:none!important}
  .band{padding:0!important}
@@ -233,6 +233,7 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
  <a href="#cube-2" data-v="cube-2">2x2</a>
  <a href="#cube-3" data-v="cube-3">3x3</a>
  <a href="#next" data-v="next">Level 2</a>
+ <a href="#big" data-v="big">Big cubes</a>
  <a href="#levels" data-v="levels">Achievements</a>
  <a href="#paper" data-v="paper">Print</a>
 </div></nav>
@@ -254,7 +255,7 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
    <a href="#cube-2"><b>2. Solve the 2x2</b><small>3 steps and 3 tricks. The best first cube.</small><div class="bar"><i data-bar="two"></i></div></a>
    <a href="#cube-3"><b>3. Solve the 3x3</b><small>7 steps. You'll already know 3 of them from the 2x2.</small><div class="bar"><i data-bar="three"></i></div></a>
    <a href="#next"><b>4. Level 2: get faster</b><small>Speedcuber methods: Ortega for the 2x2, CFOP for the 3x3.</small><div class="bar"><i data-bar="cfop"></i></div></a>
-   <a class="soon" href="#levels"><b>5. Bigger cubes</b><small>4x4 to 7x7 come next, once the 3x3 feels easy.</small><div class="bar"><i></i></div></a>
+   <a href="#big"><b>5. Big cubes</b><small>4x4 to 7x7. Make it look like a 3x3, then solve it like one.</small><div class="bar"><i data-bar="four"></i></div></a>
   </div>
   <div class="grid2" style="margin-top:28px">
    <div>
@@ -516,6 +517,11 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
  </div></article>
 </div></div></section>
 
+<section class="view" id="big"></section>
+<section class="view" id="cube-4"></section>
+<section class="view" id="cube-5"></section>
+<section class="view" id="cube-6"></section>
+<section class="view" id="cube-7"></section>
 <section class="view" id="paper"><div class="band"><div class="wrap">
  <p class="noprint lead">Pick what to print, then use your browser's Print (Cmd+P on a Mac, Share then Print on iPhone or iPad). Only the sheets shown here print.</p>
   <div class="ptabs noprint" id="ptabs" role="tablist"></div>
@@ -552,7 +558,7 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
  <div class="quest" id="quests"></div>
  <div class="timer">
   <h3>Stopwatch</h3>
-  <div><label for="tCube">Cube </label><select id="tCube"><option value="two">2x2</option><option value="three">3x3</option></select></div>
+  <div><label for="tCube">Cube </label><select id="tCube"><option value="two">2x2</option><option value="three">3x3</option><option value="four">4x4</option><option value="five">5x5</option><option value="six">6x6</option><option value="seven">7x7</option></select></div>
   <div class="t" id="tShow">0.00</div>
   <div class="ctl" style="justify-content:center"><button class="main" id="tGo">Start</button><button id="tReset">Reset</button></div>
   <p id="tBest" style="margin:10px auto 0">Best: none yet</p>
@@ -562,19 +568,22 @@ h4.sub{font:600 22px Fredoka,sans-serif;margin:18px 0 2px}
  <div class="certs" id="certs"></div>
 </div></div></section>
 
-<footer class="band"><div class="wrap"><p style="margin:0">Cube Quest. Beginner and Level 2 methods for the 2x2 and 3x3. Bigger cubes coming soon.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="margin:0">Cube Quest. Beginner and Level 2 methods for the 2x2 and 3x3, and reduction guides for the 4x4 to 7x7.</p></div></footer>
 
 <script>
 {
 const COL={Y:'#ffd500',W:'#ffffff',G:'#009b48',B:'#0046ad',O:'#ff6a13',R:'#c8102e',X:'#b9bec7'};
 const rot=([x,y,z],a,s)=>a==0?[x,-s*z,s*y]:a==1?[s*z,y,-s*x]:[-s*y,s*x,z];
-const AX={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1],y:[1,0,-1],x:[0,0,-1],z:[2,0,-1],M:[0,'M',1],r:[0,'r',-1],l:[0,'l',1]};
-const onL=(p,a,side,m)=>side=='M'?p[a]==0:side=='r'?p[a]>=0:side=='l'?p[a]<=0:!side||p[a]==side*m;
+const AX={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1],y:[1,0,-1],x:[0,0,-1],z:[2,0,-1],M:[0,'M',1]};
+// Move parser: R R' R2, Rw (2 outer layers), 3Rw (3 outer layers), 2R (only layer 2), 2-3R (layers 2 and 3), M, x y z
+function pm(mv){const g=/^(\d*)(?:-(\d+))?([RLUDFBMxyz])(w?)(['2]?)$/.exec(mv);if(!g)throw Error('bad move '+mv);const[,a,b2,b,w,suf]=g;
+ const lo=b2?+a:a&&!w?+a:1,hi=b2?+b2:w?(+a||2):(+a||1);return{b,lo,hi,k:suf=="'"?3:suf=='2'?2:1}}
+function onMv(p,q,n){const[a,side]=AX[q.b];if(!side)return true;if(side=='M')return p[a]==0;const d=(n-1-side*p[a])/2+1;return d>=q.lo&&d<=q.hi}
 const FACES=[[[0,1,0],'Y'],[[0,-1,0],'W'],[[0,0,1],'G'],[[0,0,-1],'B'],[[1,0,0],'O'],[[-1,0,0],'R']];
 function solved(n){const m=n-1,st=[];for(let x=-m;x<=m;x+=2)for(let y=-m;y<=m;y+=2)for(let z=-m;z<=m;z+=2){const p=[x,y,z];for(const[nr,c]of FACES){const a=nr.findIndex(v=>v);if(p[a]==nr[a]*m)st.push({p,nr,c,h:p,show:true})}}return st}
-function turn(st,mv,n){const[a,side,sg]=AX[mv[0]];const k=mv[1]=="'"?3:mv[1]=='2'?2:1;const m=n-1;return st.map(s=>{if(!onL(s.p,a,side,m))return s;let p=s.p,nr=s.nr;for(let i=0;i<k;i++){p=rot(p,a,sg);nr=rot(nr,a,sg)}return{...s,p,nr}})}
-const doAlg=(st,alg,n)=>alg.trim()?alg.trim().split(/\s+/).reduce((s,m)=>turn(s,m,n),st):st;
-const inv=alg=>alg.trim().split(/\s+/).reverse().map(m=>m.endsWith("'")?m[0]:m.endsWith('2')?m:m+"'").join(' ');
+function turn(st,mv,n){const q=pm(mv);const[a,,sg]=AX[q.b];return st.map(s=>{if(!onMv(s.p,q,n))return s;let p=s.p,nr=s.nr;for(let i=0;i<q.k;i++){p=rot(p,a,sg);nr=rot(nr,a,sg)}return{...s,p,nr}})}
+const doAlg=(st,alg,n)=>{const a=alg.replace(/\|/g,' ').trim();return a?a.split(/\s+/).reduce((s,m)=>turn(s,m,n),st):st};
+const inv=alg=>alg.replace(/\|/g,' ').trim().split(/\s+/).reverse().map(m=>m.endsWith("'")?m.slice(0,-1):m.endsWith('2')?m:m+"'").join(' ');
 const zc=h=>h.filter(v=>v==0).length;
 const MASK={all:()=>true,
  bot:(h,c,n)=>h[1]==-(n-1)||zc(h)==2,
@@ -598,18 +607,18 @@ Object.assign(MASK,{fb:(h,c,n)=>h[0]==-(n-1)&&h[1]<n-1,
 function build(n,mask,setup){const st=solved(n);st.forEach(s=>s.show=MASK[mask||'all'](s.h,s.c,n));return doAlg(st,setup||'',n)}
 const P=q=>[(q[0]-q[2])*.866,-q[1]+(q[0]+q[2])*.5];
 const pts=a=>a.map(q=>P(q).map(v=>v.toFixed(3)).join(',')).join(' ');
-function inLayer(s,mv,n){if(!mv)return true;const[a,side]=AX[mv[0]];return onL(s.p,a,side,n-1)}
-function arrow(mv,n){const b=mv[0],c=(n-1)/n,e=1.05;let q;
- if(b=='F'){q=[];for(let i=0;i<=16;i++){const t=(150-i*16.875)*Math.PI/180;q.push([.55*Math.cos(t),.55*Math.sin(t),e])}}
- else q={R:[[c,-.8,e],[c,.97,e],[c,e,.97],[c,e,-.55]],L:[[-c,e,-.55],[-c,e,.97],[-c,.97,e],[-c,-.8,e]],
+function inLayer(s,mv,n){if(!mv)return true;return onMv(s.p,pm(mv),n)}
+function arrow(mv,n){const q0=pm(mv),b=q0.b,e=1.05;const c=b=='x'?0:'RLUD'.includes(b)?(n-1-(q0.lo+q0.hi-2))/n:(n-1)/n;let q;
+ if(b=='F'||b=='z'){q=[];for(let i=0;i<=16;i++){const t=(150-i*16.875)*Math.PI/180;q.push([.55*Math.cos(t),.55*Math.sin(t),e])}}
+ else q={R:[[c,-.8,e],[c,.97,e],[c,e,.97],[c,e,-.55]],x:[[c,-.8,e],[c,.97,e],[c,e,.97],[c,e,-.55]],L:[[-c,e,-.55],[-c,e,.97],[-c,.97,e],[-c,-.8,e]],
   U:[[e,c,-.55],[e,c,.97],[.97,c,e],[-.8,c,e]],D:[[-.8,-c,e],[.97,-c,e],[e,-c,.97],[e,-c,-.55]],
-  y:[[e,0,-.55],[e,0,.97],[.97,0,e],[-.8,0,e]],M:[[0,e,-.55],[0,e,.97],[0,.97,e],[0,-.8,e]]}[b];
+  y:[[e,0,-.55],[e,0,.97],[.97,0,e],[-.8,0,e]],B:[[e,-.55,-c],[e,.97,-c],[.97,e,-c],[-.8,e,-c]],M:[[0,e,-.55],[0,e,.97],[0,.97,e],[0,-.8,e]]}[b];
  if(mv.includes("'"))q=[...q].reverse();
  const s=q.map(P),d='M'+s.map(v=>v.map(x=>x.toFixed(3)).join(' ')).join('L');
  const[a1,a2]=[s[s.length-2],s[s.length-1]];let dx=a2[0]-a1[0],dy=a2[1]-a1[1];const L=Math.hypot(dx,dy);dx/=L;dy/=L;
  const tip=[a2[0]+dx*.2,a2[1]+dy*.2],l=[a2[0]-dy*.17,a2[1]+dx*.17],r=[a2[0]+dy*.17,a2[1]-dx*.17];
  const head=[tip,l,r].map(v=>v.map(x=>x.toFixed(3)).join(',')).join(' ');
- let t='';if(mv.includes('2'))t=`<text x="${(tip[0]+.15).toFixed(2)}" y="${(tip[1]-.15).toFixed(2)}" font-size=".55" font-weight="800" font-family="Nunito,sans-serif" fill="#111" stroke="#fff" stroke-width=".12" paint-order="stroke">2×</text>`;
+ let t='';if(q0.k==2)t=`<text x="${(tip[0]+.15).toFixed(2)}" y="${(tip[1]-.15).toFixed(2)}" font-size=".55" font-weight="800" font-family="Nunito,sans-serif" fill="#111" stroke="#fff" stroke-width=".12" paint-order="stroke">2×</text>`;
  return `<g stroke-linecap="round" stroke-linejoin="round"><path d="${d}" fill="none" stroke="#fff" stroke-width=".2"/><polygon points="${head}" fill="#fff" stroke="#fff" stroke-width=".14"/><path d="${d}" fill="none" stroke="#151922" stroke-width=".1"/><polygon points="${head}" fill="#151922"/></g>${t}`}
 function markSvg(k,x,y){if(!k)return '';const ok=k=='ok';return `<g transform="translate(${x} ${y})"><circle r=".42" fill="${ok?'#00a650':'#d7192f'}" stroke="#fff" stroke-width=".08"/>${ok?'<path d="M-.2 0 L-.05 .15 L.22 -.15" fill="none" stroke="#fff" stroke-width=".11" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M-.16 -.16 L.16 .16 M.16 -.16 L-.16 .16" stroke="#fff" stroke-width=".11" stroke-linecap="round"/>'}</g>`}
 function iso(st,n,o={}){
@@ -717,9 +726,128 @@ const PLAY={
  twist3:{n:3,setup:inv(TW),trick:"R' D' | R D",extra:['U'],tw:1}};
 
 const miniCache={};
-function mini(mv,n){const k=mv+n;if(!miniCache[k])miniCache[k]=iso(solved(n),n,{arrow:mv,dim:mv,label:'Move '+mv});return miniCache[k]}
+// Move tiles: each picture is drawn once as an SVG symbol and reused, which keeps the page light.
+const SYMS=document.createElementNS('http://www.w3.org/2000/svg','svg');SYMS.setAttribute('aria-hidden','true');SYMS.id='syms';SYMS.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.prepend(SYMS);
+function mini(mv,n){const k=mv+'_'+n;if(!miniCache[k]){const sv=iso(solved(n),n,{arrow:mv,dim:mv,label:'Move '+mv}),vb=/viewBox="([^"]+)"/.exec(sv)[1],id='mv'+Object.keys(miniCache).length;
+ SYMS.insertAdjacentHTML('beforeend',`<symbol id="${id}" viewBox="${vb}">${sv.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</symbol>`);
+ const[,,vw,vh]=vb.split(' ');miniCache[k]=`<svg viewBox="0 0 ${vw} ${vh}" role="img" aria-label="Move ${esc0(mv)}"><use href="#${id}" width="${vw}" height="${vh}"/></svg>`}return miniCache[k]}
+const esc0=s=>String(s).replace(/'/g,'&#39;');
 const tile=(m,n)=>`<span class="tile">${mini(m,n)}${m}</span>`;
 function tiles(trick,n){return trick.split('|').map(g=>`<span class="grp">${g.trim().split(/\s+/).map(m=>tile(m,n)).join('')}</span>`).join('')}
+
+/* Big cubes (4x4 to 7x7): reduction. Pages are built here, before pictures and cards are drawn. */
+const pt=(h,n)=>h.filter(v=>Math.abs(v)==n-1).length;
+Object.assign(MASK,{cYG:(h,c,n)=>pt(h,n)==1&&(c=='Y'||c=='G'),ctr:(h,c,n)=>pt(h,n)==1,ctrE:(h,c,n)=>pt(h,n)<=2,
+ eFL:(h,c,n)=>pt(h,n)==1||(pt(h,n)==2&&h[0]==-(n-1)&&h[2]==n-1),eUF:(h,c,n)=>pt(h,n)==1||(pt(h,n)==2&&h[1]==n-1&&h[2]==n-1)});
+const FLIPPER="R U R' F R' F' R",FLIPG="R U R' F | R' F' R";
+const BJ=(k,hi)=>{const p=k==2?'':k;return hi?`${p}Uw' | ${FLIPG} | ${p}Uw`:`${p}Dw | ${FLIPG} | ${p}Dw'`};
+const WF=k=>`${k}R2 B2 U2 | ${k}L U2 ${k}R' U2 | ${k}R U2 F2 ${k}R | F2 ${k}L' B2 ${k}R2`;
+const ESW={4:"2R2 U2 2R2 | Uw2 2R2 2U2",6:"2-3R2 U2 2-3R2 | 3Uw2 2-3R2 2-3U2"};
+const BIG={
+ 4:{fixed:0,lead:'The 4x4 has no fixed centers and two "parity" cases at the end. It is the classic first big cube.',
+  quirks:['<b>No fixed centers.</b> You decide where each center goes, so you have to build them in the right color order.','<b>Edges come in 2 pieces</b> that you pair up.','<b>Parity:</b> at the 3x3 stage you can get one flipped edge, or two edges swapped. Two special tricks fix them.']},
+ 5:{fixed:1,lead:'The 5x5 has fixed middle centers like the 3x3, so the colors place themselves. No parity at the 3x3 stage!',
+  quirks:['<b>Fixed centers.</b> Each center has a middle piece that never moves, just like the 3x3.','<b>Edges have 3 pieces:</b> a middle piece and 2 outer pieces.','<b>The last edge</b> can come out with its outer pieces swapped. The Wing Flip fixes it.']},
+ 6:{fixed:0,lead:'The 6x6 is like a big 4x4: no fixed centers, and both 4x4 parity cases can show up.',
+  quirks:['<b>No fixed centers</b>, like the 4x4. Build them in the right color order.','<b>Edges have 4 pieces:</b> 2 inner and 2 outer. Build them from the middle out.','<b>Parity:</b> the last edge can need a Wing Flip, and the 3x3 stage can need the Edge Flip or Edge Swap.']},
+ 7:{fixed:1,lead:'The 7x7 is like a big 5x5: fixed centers and no parity at the 3x3 stage. It just takes longer. Take breaks!',
+  quirks:['<b>Fixed centers</b>, like the 5x5 and 3x3.','<b>Edges have 5 pieces:</b> a middle piece, 2 inner and 2 outer. Build them from the middle out.','<b>The last edge</b> can need a Wing Flip (inner or outer pieces).']}};
+const NM={4:'four',5:'five',6:'six',7:'seven'};
+function bigSets(n){const P='b'+n,o={ctr:[],edg:[],last:[],par:[]};
+ for(let k=2;k<=Math.floor(n/2);k++)o.ctr.push(P+'cl'+k);
+ if(n%2)o.ctr.push(P+'cm');o.ctr.push(P+'cb');
+ if(n>5){o.edg.push(P+'j3l',P+'j3h')}o.edg.push(P+'j2l',P+'j2h',P+'fl');
+ if(n>4){for(let k=n>5?3:2;k>=2;k--)o.last.push(P+'w'+k)}
+ if(!(n%2))o.par.push(P+'of',P+'ps');return o}
+function bigPage(n){const b=BIG[n],ss=bigSets(n),P='b'+n,m=n-1,inn=n>5,c=n-2;
+ const par=!(n%2);
+ return `<div class="band"><div class="wrap">
+ <span class="lvl">Big cubes</span>
+ <h2>Solve the ${n}x${n}</h2>
+ <p class="lead">${b.lead} Learn the 3x3 first: the last part is a normal 3x3 solve.</p>
+ <div class="stuck"><b>What's special about the ${n}x${n}</b><ul style="margin:6px 0 0">${b.quirks.map(q=>`<li>${q}</li>`).join('')}</ul></div>
+ <div class="plan"><h3>The plan</h3><div class="pg"><div class="pc"><div data-d="${P}pc"></div><b>1. Centers</b><span>Each center is one ${c}×${c} block of color.</span></div><div class="pc"><div data-d="${P}pe"></div><b>2. Edges</b><span>All the pieces of each edge match.</span></div><div class="pc"><div data-d="solved${n}"></div><b>3. Solve like a 3x3</b><span>Only turn the outer layers.${par?' Fix parity if it shows up.':''}</span></div></div></div>
+
+ <article class="step"><div class="num">1</div><div class="body">
+  <h3>Centers</h3><p class="goal"><b>Goal:</b> Each side has a ${c}×${c} center of one color.</p>
+  <p class="first">Build each center <b>on the top</b>, taking pieces from the <b>front</b>. Order: <b>white, yellow, red, green, orange, blue</b>.</p>
+  <div class="rule"><div data-d="${P}lift"></div><p><b>The Lifts only change the top and the front.</b> So a finished center is safe anywhere except the front. Never take pieces from a finished center.</p></div>
+  ${b.fixed?`<p class="note">Fixed centers: the middle piece of each center never moves, so it tells you the color. White's middle is opposite yellow's, as always.</p>`:`<div class="stuck"><b>Color order matters!</b> The ${n}x${n} has no fixed centers. Yellow goes opposite white. Then with yellow on top and green in front: <b>orange on the right</b>, <b>blue on the back</b>, <b>red on the left</b>. Same as your 3x3.</div>`}
+  <div class="cases2" data-set="${P}ctr"></div>
+  <div class="watchbox"></div>
+  <ul class="notes">
+   <li><b>Make a bar first.</b> Turn the front (F) to line pieces up in the column the Lift uses. Single pieces work too: everything in that front column goes up, and whatever sat in the landing spot comes down.</li>
+   <li>Bar in the wrong column? Turn the front twice (F2) to move it to the other side.</li>
+   <li>Needed pieces on the left, right or back? Turn the whole cube sideways (y) to bring them to the front. The top stays on top.</li>
+   <li><b>White done?</b> Flip the cube (x2) so white is on the bottom. Build yellow on top.</li>
+   <li><b>Side centers:</b> start with yellow on top and green in front, then turn the cube once (z) so yellow is on the right and white on the left. Build <b>red</b> on top. Then turn the cube (x) each time to bring the next one up: <b>green</b>, then <b>orange</b>. <b>Blue</b> finishes along with orange.</li>
+  </ul>
+ </div></article>
+
+ <article class="step"><div class="num">2</div><div class="body">
+  <h3>Edges</h3><p class="goal"><b>Goal:</b> All ${c} pieces of each edge match, like one big 3x3 edge.</p>
+  <p class="first">Hold the edge you're building at the <b>front-left</b>. Find a matching piece and bring it to the <b>front-right</b> with U, D, R or B turns (never L or F). It has to sit at the <b>opposite height</b> of the gap. The ringed piece is the one that moves.</p>
+  ${b.fixed?`<p class="note">Build around the edge's middle piece. It never changes height.</p>`:''}
+  ${inn?`<div class="stuck"><b>Middle out!</b> Fill the inner spots first (3Dw or 3Uw' Joins), then the outer ones (Dw or Uw' Joins). An inner Join also swaps the outer spot below or above it, which is fine while that spot is still empty.</div>`:''}
+  <div class="cases2" data-set="${P}edg"></div>
+  <div class="watchbox"></div>
+  <ul class="notes">
+   <li>A Join also changes the front-right edge. <b>Never have a finished edge at the front-right</b> during a Join. Finished edges are safe everywhere else.</li>
+   <li>Edge done? Turn the whole cube to bring an unfinished edge to the front-left. Turning outer layers never breaks a finished edge.</li>
+   <li>Stuck? If the piece you need is hiding in the left edge the wrong way round, put an unfinished edge at the front-right and do any Join to swap it out. Then look again.</li>
+   ${n==4?'<li>The last two edges work the same way: hold them at the front-left and front-right.</li>':''}
+  </ul>
+  ${ss.last.length?`<h4 class="sub">The last edge</h4><p class="first">Pieces on the last edge match each other but are swapped around the middle? Turn the cube so that edge is at the <b>top front</b>, then do the Wing Flip${inn?' for the pieces that are swapped (outer or inner)':''}.</p><div class="cases2" data-set="${P}last"></div><div class="watchbox"></div>`:''}
+ </div></article>
+
+ <article class="step"><div class="num">3</div><div class="body">
+  <h3>Solve it like a 3x3</h3><p class="goal"><b>Goal:</b> Solved!</p>
+  <div class="strip">
+   <figure class="panel"><div data-d="${P}pe"></div><figcaption><b>Now it's a big 3x3.</b> Each center block is one 3x3 center. Each edge is one 3x3 edge.</figcaption></figure>
+   <figure class="panel"><div data-d="solved${n}"></div><figcaption><b>Use your 3x3 method</b> (Level 1 or CFOP) with <b>only outer turns</b>: R, U, F, L, D, B. No Rw or slices now!</figcaption></figure>
+  </div>
+  ${par?`<h4 class="sub">Parity: two cases a 3x3 can't have</h4>
+  <p class="first">Even cubes (4x4, 6x6) sometimes show a case that's impossible on a 3x3. Don't worry, it isn't your fault! Fix it, then carry on.</p>
+  <div class="cases2" data-set="${P}par"></div><div class="watchbox"></div>
+  <ul class="notes"><li><b>Edge Flip</b>: at the yellow cross step you see 1 or 3 yellow edges pointing up (never 0, 2 or 4 on a 3x3). Hold a bad edge at the top front.</li><li><b>Edge Swap</b>: at the last step two edges across from each other are swapped, or you get a case none of your tricks fit. Hold them front and back.</li><li>Not sure? Edge Swap once, then use your normal tricks again.</li></ul>`:`<p class="note">Fixed centers and Wing-Flipped edges mean the ${n}x${n} never gets parity at this stage. It solves exactly like a 3x3.</p>`}
+ </div></article>
+</div></div>`}
+const BIGHUB=`<div class="band"><div class="wrap">
+ <span class="lvl">Big cubes</span>
+ <h2>Big cubes: 4x4 to 7x7</h2>
+ <p class="lead">Every big cube is solved the same way: make it look like a 3x3, then solve it like a 3x3. Speedcubers call this <b>reduction</b>.</p>
+ <div class="path">
+  <a href="#cube-4"><b>4x4</b><small>Start here. No fixed centers, 2 parity cases.</small><div class="bar"><i data-bar="four"></i></div></a>
+  <a href="#cube-5"><b>5x5</b><small>Fixed centers, edges with a middle piece.</small><div class="bar"><i data-bar="five"></i></div></a>
+  <a href="#cube-6"><b>6x6</b><small>A big 4x4. Inner and outer edge pieces.</small><div class="bar"><i data-bar="six"></i></div></a>
+  <a href="#cube-7"><b>7x7</b><small>A big 5x5. The longest solve of all.</small><div class="bar"><i data-bar="seven"></i></div></a>
+ </div>
+ <div class="plan" style="margin-top:24px"><h3>The plan for every big cube</h3><div class="pg"><div class="pc"><div data-d="b5pc"></div><b>1. Centers</b><span>Make each center one solid block.</span></div><div class="pc"><div data-d="b5pe"></div><b>2. Edges</b><span>Match up the pieces of each edge.</span></div><div class="pc"><div data-d="solved5"></div><b>3. Solve like a 3x3</b><span>Outer turns only. Fix parity on even cubes.</span></div></div></div>
+ <h3 style="margin-top:24px">New moves</h3>
+ <p>Big cubes have inner layers. A number counts layers in from that side. The colored part turns, the grey part stays still.</p>
+ <div class="moves" id="bigMoves"></div>
+ <div class="grid2" style="margin-top:20px">
+  <div><h3>The tricks you'll use</h3><ul>
+   <li><b>Lifts</b> move a bar of center pieces from the front to the top.</li>
+   <li><b>Edge Joins</b> add one matching piece to an edge, using the <b>Flipper</b> (R U R' F R' F' R).</li>
+   <li><b>Wing Flip</b>, <b>Edge Flip</b> and <b>Edge Swap</b> fix the rare odd cases.</li></ul></div>
+  <div class="stuck"><b>Tip:</b> a big cube takes a long time the first few solves. 4x4: about 20 to 40 minutes. 7x7: maybe a few hours! Stop after centers or edges and carry on later. Nothing breaks while it sits.</div>
+ </div>
+</div></div>`;
+document.getElementById('big').innerHTML=BIGHUB;
+for(const n of [4,5,6,7])document.getElementById('cube-'+n).innerHTML=bigPage(n);
+{const BM=[['Rw',4,'Right 2 layers together (w = wide)'],["Uw'",4,'Top 2 layers to the right'],['Dw',4,'Bottom 2 layers to the right'],['2R',4,'Only layer 2 from the right'],['3Dw',6,'Bottom 3 layers together'],['2-3R',6,'Layers 2 and 3 from the right, not the outer one'],['M',5,'Middle slice, like on the 3x3 (odd cubes)'],['x',4,'Turn the whole cube, like R']];
+ document.getElementById('bigMoves').innerHTML=BM.map(([mv,n,t])=>`<div class="mv">${iso(solved(n),n,{arrow:mv,dim:mv,label:'Move '+mv})}<b>${mv}</b><span>${t}</span></div>`).join('')}
+for(const n of [4,5,6,7]){const P='b'+n;
+ DIA[P+'pc']={n,mask:'ctr',mark:'ok'};DIA[P+'pe']={n,mask:'ctrE',mark:'ok'};DIA['solved'+n]=DIA['solved'+n]||{n,mark:'ok'};
+ DIA[P+'lift']={n,mask:'cYG',arrow:'2R',dim:'2R'}}
+{const pp=document.getElementById('paper').querySelector('.wrap');
+ const sh=n=>{const P='b'+n,ss=bigSets(n);return `<div class="sheet" data-tab="${n}x${n}"><h2>${n}x${n} solution</h2>
+<article class="step"><div class="num">1</div><div class="body"><h3>Centers</h3><ul><li>Build each center on top, taking pieces from the front. Order: white (then x2 so it's on the bottom), yellow, red, green, orange, blue. For the sides: yellow top, green front, then z (yellow right, white left) and build red on top; x to bring up green, then orange. Blue finishes with orange.</li><li>Lifts only change the top and front. Never take pieces from a finished center.${BIG[n].fixed?'':' Color order: yellow top, green front, orange right, blue back, red left.'}</li></ul><div class="cases2" data-set="${P}ctr"></div></div></article>
+<article class="step"><div class="num">2</div><div class="body"><h3>Edges</h3><ul><li>Edge you're building at the front-left. Matching piece at the front-right, opposite height to the gap (move it with U, D, R, B only). Same height? Flipper first.${n>5?' Fill inner spots first, then outer.':''}</li><li>Never a finished edge at the front-right during a Join.</li></ul><div class="cases2" data-set="${P}edg"></div>${ss.last.length?`<p style="margin:0">Last edge swapped around its middle? Hold it at the top front:</p><div class="cases2" data-set="${P}last"></div>`:''}</div></article>
+<article class="step"><div class="num">3</div><div class="body"><h3>Solve like a 3x3</h3><ul><li>Use your 3x3 method with outer turns only (R, U, F, L, D, B).</li>${ss.par.length?'<li>1 or 3 yellow edges up at the cross step: Edge Flip. Two edges swapped across at the end: Edge Swap.</li>':''}</ul>${ss.par.length?`<div class="cases2" data-set="${P}par"></div>`:''}</div></article>
+</div>`};
+ pp.insertAdjacentHTML('beforeend',[4,5,6,7].map(sh).join(''))}
 
 document.querySelectorAll('[data-d]').forEach(el=>{const d=DIA[el.dataset.d];const st=build(d.n,d.mask,d.setup);el.innerHTML=d.view=='top'?top(st,d.n,{cls:'',mark:d.mark}):iso(st,d.n,{labels:d.labels,ring:d.ring,mark:d.mark,hl:d.hl,ghost:d.ghost,arrow:d.arrow,dim:d.dim})});
 document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=tiles(el.dataset.t,+el.dataset.n)});
@@ -886,6 +1014,23 @@ RU.forEach(([a,nm,sub],i)=>{CASES['rr'+i]={n:3,mask:'blk',ghost:1,hlh:[[2,-2,2],
 Object.assign(SETS,{rfb:['rf1'],rdr:['rd1','rd2'],rsb:RU.map((x,i)=>'rr'+i),rsbk:RU.map((x,i)=>'rk'+i),
  r4a:['ra1','ra2','ra3','ra4','ra5','ra6'],r4b:['rb1','rb2','rb3'],r4c:['rc1','rc2','rc3'],
  zeo:['ze1','ze2'],zline:['zl1','zl2'],zedge:['zd1','zd2'],zr:RU.map((x,i)=>'zr'+i),zl:RU.map((x,i)=>'zf'+i)});
+/* Big cube cards */
+for(const n of [4,5,6,7]){const P='b'+n,m=n-1,ss=bigSets(n),yo=h=>-m+2*(h-1),inn=n>5;
+ for(let k=2;k<=Math.floor(n/2);k++)CASES[P+'cl'+k]={n,mask:'cYG',alg:`${k}R U2 ${k}R'`,name:'Bar Lift'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Yellow bar in the front, in the ${k}R column. Turn the top so the gap is in the matching column on the <b>left</b>.`};
+ CASES[P+'cm']={n,mask:'cYG',alg:"M' U M",name:'Middle Lift',sub:"Yellow bar in the front's middle column. It lands in the top's middle row, going left to right."};
+ CASES[P+'cb']={n,mask:'cYG',ghost:2,alg:'2R2 U2 2R2',name:'Bottom Lift',sub:'Yellow bar on the bottom, in the 2R column. Only when the bottom center is not finished.'};
+ const J=(key,k,hi,name,sub)=>{const h=hi?n+1-k:k;CASES[P+key]={n,mask:'eFL',ghost:1,alg:BJ(k,hi),hlh:[[-m,yo(h),m]],name,sub,
+  setup:k==3?inv(BJ(2,hi))+' '+inv(BJ(3,hi)):undefined,fin:k==3?1:0}};
+ if(inn){J('j3l',3,0,'Inner Join (low)','Gap at the lower inner spot on the left. Matching piece at the upper inner spot on the right.');
+  J('j3h',3,1,'Inner Join (high)','Gap at the upper inner spot on the left. Matching piece at the lower inner spot on the right.')}
+ J('j2l',2,0,(inn?'Outer':'Edge')+' Join (low)',`Gap ${inn?'at the lowest spot':'low'} on the left. Matching piece ${inn?'at the highest spot':'high'} on the right.`);
+ J('j2h',2,1,(inn?'Outer':'Edge')+' Join (high)',`Gap ${inn?'at the highest spot':'high'} on the left. Matching piece ${inn?'at the lowest spot':'low'} on the right.`);
+ CASES[P+'fl']={n,mask:'eFL',ghost:1,alg:FLIPG,setup:inv(BJ(2,0))+' '+inv(FLIPPER),hlh:[[-m,yo(2),m]],name:'Flipper',sub:'Matching piece at the <b>same</b> height as the gap? The Flipper flips the right edge. Then do the Join.',fin:1};
+ for(let k=2;k<=3;k++)CASES[P+'w'+k]={n,mask:'eUF',alg:WF(k),name:'Wing Flip'+(inn?(k==2?' (outer)':' (inner)'):''),sub:`Last edge at the top front. Its ${inn?(k==2?'outer':'inner')+' ':''}pieces are swapped around the middle.`};
+ if(!(n%2)){CASES[P+'of']={n,view:'top',alg:WF(n==4?2:'2-3'),name:'Edge Flip',sub:'One edge flipped. Hold it at the top front.'};
+  CASES[P+'ps']={n,view:'top',alg:ESW[n],name:'Edge Swap',sub:'Two edges swapped across. Hold them at the front and back.'}}
+ Object.assign(SETS,{[P+'ctr']:ss.ctr,[P+'edg']:ss.edg,[P+'last']:ss.last,[P+'par']:ss.par})}
+
 document.querySelectorAll('[data-set]').forEach(el=>{el.innerHTML=SETS[el.dataset.set].map(caseCard).join('')});
 document.addEventListener('click',e=>{const b=e.target.closest('button.watch');if(!b)return;const c=CASES[b.dataset.k],body=b.closest('.body'),box=body&&body.querySelector('.watchbox');if(!box)return;
  body.querySelectorAll('.cc.sel').forEach(x=>x.classList.remove('sel'));b.closest('.cc').classList.add('sel');
@@ -912,9 +1057,13 @@ const Q={moves:['Moves',[['m1','I can do every move when I read its letter'],['m
  cfop:['3x3 CFOP',[['c1','I made the white cross on the bottom with no daisy'],['c2','I put a corner and edge in together (a pair)'],['c3','I did all 4 pairs (F2L)'],['c4','I know all 7 yellow corner tricks'],['c5','I know the T Swap and both Edge Spins'],['c6','I solved the 3x3 with CFOP'],['c7','I solved it with CFOP without looking at the guide'],['c8','I solved it in under 2 minutes'],['c9','I solved it in under 1 minute']]],
  roux:['3x3 Roux',[['r1','I can do M, M\' and M2'],['r2','I built the left block'],['r3','I built the right block with only R, U and M'],['r4','I solved the top corners'],['r5','I flipped the bad edges (4a)'],['r6','I solved the 3x3 with Roux'],['r7','I solved it with Roux without looking at the guide'],['r8','I solved it in under 1 minute']]],
  zz:['3x3 ZZ',[['z1','I can spot a bad edge'],['z2','I made all edges good'],['z3','I made the line'],['z4','I built both blocks with only R, U and L'],['z5','I solved the 3x3 with ZZ'],['z6','I solved the last layer with no yellow cross step'],['z7','I solved it with ZZ without looking at the guide'],['z8','I solved it in under 1 minute']]],
+ four:['4x4',[['f1','I built all 6 centers in the right color order'],['f2','I paired all 12 edges'],['f3','I fixed an Edge Flip or Edge Swap'],['f4','I solved the 4x4 with the guide'],['f5','I solved it without looking at the guide'],['f6','I solved it in under 10 minutes']]],
+ five:['5x5',[['v1','I built all 6 centers'],['v2','I paired all 12 edges'],['v3','I did a Wing Flip on the last edge'],['v4','I solved the 5x5 with the guide'],['v5','I solved it without looking at the guide'],['v6','I solved it in under 20 minutes']]],
+ six:['6x6',[['x1','I built all 6 centers in the right color order'],['x2','I paired all 12 edges, middle out'],['x3','I fixed a parity case'],['x4','I solved the 6x6 with the guide'],['x5','I solved it without looking at the guide'],['x6','I solved it in under 40 minutes']]],
+ seven:['7x7',[['s1','I built all 6 centers'],['s2','I paired all 12 edges, middle out'],['s3','I solved the 7x7 with the guide'],['s4','I solved it without looking at the guide'],['s5','I solved it in under 1 hour']]],
 };
-const UNLOCK={two:'t5',three:'h9',two2:'a6',cfop:'c7',roux:'r7',zz:'z7'};
-const CT={two:'the <b>2x2 cube</b>',three:'the <b>3x3 cube</b>',two2:'the <b>2x2 cube</b> with the <b>Ortega method</b>',cfop:'the <b>3x3 cube</b> with <b>CFOP</b>',roux:'the <b>3x3 cube</b> with <b>Roux</b>',zz:'the <b>3x3 cube</b> with <b>ZZ</b>'};
+const UNLOCK={two:'t5',three:'h9',two2:'a6',cfop:'c7',roux:'r7',zz:'z7',four:'f5',five:'v5',six:'x5',seven:'s4'};
+const CT={two:'the <b>2x2 cube</b>',three:'the <b>3x3 cube</b>',two2:'the <b>2x2 cube</b> with the <b>Ortega method</b>',cfop:'the <b>3x3 cube</b> with <b>CFOP</b>',roux:'the <b>3x3 cube</b> with <b>Roux</b>',zz:'the <b>3x3 cube</b> with <b>ZZ</b>',four:'the <b>4x4 cube</b>',five:'the <b>5x5 cube</b>',six:'the <b>6x6 cube</b>',seven:'the <b>7x7 cube</b>'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
 function bars(){for(const b of document.querySelectorAll('[data-bar]')){const l=Q[b.dataset.bar][1];b.style.width=Math.round(100*l.filter(([id])=>S.q[id]).length/l.length)+'%'}}
@@ -922,7 +1071,7 @@ const qEl=document.getElementById('quests');
 qEl.innerHTML=Object.entries(Q).map(([k,[t,l]])=>`<div class="qcol"><h3>${t}</h3><div class="bar" style="margin-bottom:8px"><i data-bar="${k}"></i></div>${l.map(([id,txt])=>`<label><input type="checkbox" id="q-${id}" data-q="${id}" data-c="${k}"><span>${txt}</span></label>`).join('')}</div>`).join('');
 qEl.querySelectorAll('input').forEach(c=>{c.checked=!!S.q[c.dataset.q];c.addEventListener('change',()=>{S.q[c.dataset.q]=c.checked;const k=c.dataset.c;if(UNLOCK[k]==c.dataset.q){if(c.checked&&!S.date[k])S.date[k]=today();if(!c.checked)delete S.date[k]}save();bars();certs()})});
 const nm=document.getElementById('kidName');nm.value=S.name||'';nm.addEventListener('input',()=>{S.name=nm.value;save();certs()});
-function certs(){document.getElementById('certs').innerHTML=['two','three','two2','cfop','roux','zz'].map(k=>{const on=!!S.q[UNLOCK[k]];return `<div class="cert"><h3>Certificate of Cube Mastery</h3><p style="margin:12px auto 0">This certifies that</p><div class="nm">${esc(S.name||'')}</div><p style="margin:0 auto">can solve ${CT[k]} all by themselves.</p><p style="margin:10px auto 0">${on?'Date: '+esc(S.date[k]||today()):`<span class="lock">Unlocks when you tick "${esc(Q[k][1].find(([id])=>id==UNLOCK[k])[1])}".</span><br>Date: ______________`}</p><div class="dots">${['Y','W','G','B','O','R'].map(c=>`<i style="background:${COL[c]};border:1px solid #9aa"></i>`).join('')}</div></div>`}).join('')}
+function certs(){document.getElementById('certs').innerHTML=['two','three','two2','cfop','roux','zz','four','five','six','seven'].map(k=>{const on=!!S.q[UNLOCK[k]];return `<div class="cert"><h3>Certificate of Cube Mastery</h3><p style="margin:12px auto 0">This certifies that</p><div class="nm">${esc(S.name||'')}</div><p style="margin:0 auto">can solve ${CT[k]} all by themselves.</p><p style="margin:10px auto 0">${on?'Date: '+esc(S.date[k]||today()):`<span class="lock">Unlocks when you tick "${esc(Q[k][1].find(([id])=>id==UNLOCK[k])[1])}".</span><br>Date: ______________`}</p><div class="dots">${['Y','W','G','B','O','R'].map(c=>`<i style="background:${COL[c]};border:1px solid #9aa"></i>`).join('')}</div></div>`}).join('')}
 bars();certs();
 
 /* stopwatch */
@@ -939,7 +1088,7 @@ document.addEventListener('keydown',e=>{if(e.code=='Space'&&location.hash=='#lev
 
 /* routing */
 const views=[...document.querySelectorAll('section.view')];
-function route(){const id=location.hash.slice(1);const v=views.find(s=>s.id==id)?id:'home';views.forEach(s=>s.classList.toggle('show',s.id==v));const nv={'cube-2b':'next',cfop:'next',roux:'next',zz:'next'}[v]||v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==nv));if(id&&views.some(s=>s.id==id))window.scrollTo(0,0)}
+function route(){const id=location.hash.slice(1);const v=views.find(s=>s.id==id)?id:'home';views.forEach(s=>s.classList.toggle('show',s.id==v));const nv={'cube-2b':'next',cfop:'next',roux:'next',zz:'next','cube-4':'big','cube-5':'big','cube-6':'big','cube-7':'big'}[v]||v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==nv));if(id&&views.some(s=>s.id==id))window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 if(/github\.io$/.test(location.hostname)&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
